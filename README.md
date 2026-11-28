@@ -59,27 +59,27 @@
 <td colspan="2" align="center"><b>On the bench now · 最近在专注的</b><br><sub>The four repositories I pushed to most recently — refreshed daily.</sub></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/bio-rs"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-rs"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="bio-rs — " src="./assets/focus-1-light.svg" width="100%">
+  <img alt="chem-rs — Rust (PyO3) acceleration for the Python chemistry stack: drop-ins for 26 libraries (formulas, SMILES/SELFIES, MS, NMR, materials, QC tooling, free energy; LGPL/GPL ports in separate packages), 57 profiled · 为 Python 化学生态提供 Rust 加速：26 个库原位替换，57 个逐一实测" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/bio-rs"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="chem-research-molastria — MolAstria · 计算化学研究导航：2,600+ 条资源每周更新、25 章讲解手册、46 种期刊投稿指南、27 个科学大模型、15 个机器学习势在线计算。A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="bio-rs — Rust/PyO3 and pure-Python speed-ups for biology Python libraries (DendroPy, EoN, DNA Chisel, GOATOOLS, LapTrack, atomium, python-ihm and more), checked against upstream with parity tests and benchmarks · 生物学 Python 库的 Rust/PyO3 与纯 Python 加速，对照上游逐项验证" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-rs"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/pde-visualization"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="chem-rs — Rust (PyO3) acceleration for the Python chemistry stack — bit-identical drop-ins for 35+ libraries (formulas, SMILES/SELFIES, MS, NMR, materials, QC tooling, free energy) · 为 Python 化学生态提供逐位一致的 Rust 加速" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="pde-visualization — Interactive PDE visualization library: categorized, offline-ready lessons with simulations, proofs, and numerical verification." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-recent-deliverables"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="dwsim2idaes — Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 把 DWSIM 流程文件自动转换成方程导向的 IDAES/Pyomo 模型" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="dsh-recent-deliverables — Claude-style recent deliverables panel for DeepSeek Harness (dsh)" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

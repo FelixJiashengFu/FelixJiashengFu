@@ -37,11 +37,18 @@
   <img alt="Quantum mechanics above, drawn as three Gaussian wave packets with the Schrödinger equation; classical mechanics below, drawn as the phase portrait of a pendulum with Hamilton’s equations; the three models between. ZAO: from quantum mechanics, MMFF94, the force field behind every conformer energy, was fitted to ab initio calculations. From classical mechanics, Each conformer is relaxed on a classical energy surface; that energy filters and weights it. EGMOF: from quantum mechanics, New linkers are relaxed with GFN2-xTB; the band-gap targets come from DFT (QMOF). From classical mechanics, Hydrogen-uptake labels come from classical grand-canonical Monte Carlo (RASPA). SNO: from quantum mechanics, The Schrödinger equation is one of its PDEs: Re ψ and Im ψ take the roles of q and p. From classical mechanics, Hamilton’s equations and the symplectic form; Verlet and Yoshida integrators make the data." src="./assets/foundations-light.svg" width="100%">
 </picture></p>
 
-## What they taught me
+## What could come next
 
-- **From ZAO:** a representation improves when it respects the ensemble. Ten conformers weighted by energy say more about a molecule than one drawing of it.
-- **From EGMOF:** generation can be posed as physics run in reverse, and a well-chosen intermediate description turns one hard inverse problem into two easier ones.
-- **From SNO:** a property built into the architecture is kept exactly; a property asked for in the loss is only kept approximately.
+One current line of world-model research, from Yann LeCun and collaborators, rests on a single idea: predict the representation, not the pixels. [V-JEPA 2](https://arxiv.org/abs/2506.09985) learns from video and plans robot actions in that latent space. [LeJEPA](https://arxiv.org/abs/2511.08544) argues that the embeddings should follow an isotropic Gaussian, [LeWorldModel](https://arxiv.org/abs/2603.19312) trains such a model end to end from pixels with two loss terms, and a [later paper](https://arxiv.org/abs/2605.26379) gives conditions under which the representation provably recovers the latent variables of the world.
+
+Each of the three ideas above has a place in that picture, and some of the joining has already begun:
+
+- **A predictor that keeps the symplectic form.** [LeHami](https://arxiv.org/abs/2610.15267) replaces the JEPA predictor with a Hamiltonian flow and a leapfrog step, tested on pendulums, a two-body system and a cart pole. SNO builds the same guarantee into an operator for PDEs. A latent world model for fields, with a structure-preserving operator as its predictor, is the combination I would most like to try.
+- **Molecules as an ensemble, predicted in latent space.** [Mol-JEPA](https://arxiv.org/abs/2608.22642) and [Atom-JEPA](https://arxiv.org/abs/2610.08400) bring latent prediction to molecules and crystals; their abstracts speak of structures, not of conformer ensembles or of motion. A model that predicts, in representation space, how a Boltzmann-weighted ensemble shifts is something I would like to see.
+- **Design as planning.** EGMOF diffuses toward a target property in descriptor space; a world model plans toward a goal in latent space. Both search an abstract space instead of atom positions, and I would like to know how far one can do the other's job.
+- **Gaussian latents on both sides.** A diffusion model ends in Gaussian noise, and LeJEPA asks for Gaussian embeddings. Whether that is coincidence or a shared reason is something I would like to understand.
+
+<sub>Papers as cited on arXiv in December 2026.</sub>
 
 ## What I hope to see
 

@@ -9,6 +9,7 @@ new or edited, a TeX installation with `latex`, `dvisvgm` and the newpx fonts. T
 equations are cached in scripts/math/, so a plain rebuild does not need TeX.
 """
 from pathlib import Path
+import base64
 import hashlib
 import html
 import os
@@ -30,8 +31,8 @@ FONTS = {
     'script': TTFont(FONT_DIR / 'SnellRoundhand.ttc', fontNumber=1),  # Snell Roundhand Bold
 }
 PALETTES = {
-    'light': dict(bg='#f8f5ec', panel='#f1efe4', ink='#273d35', muted='#6e7568', line='#dedbcf', green='#386653', gold='#a67a46'),
-    'dark': dict(bg='#18241f', panel='#1e2c25', ink='#e9e6d8', muted='#a5b0a1', line='#36473d', green='#91b49b', gold='#c6a273'),
+    'light': dict(bg='#f8f5ec', panel='#f1efe4', ink='#273d35', muted='#6e7568', line='#dedbcf', green='#386653', gold='#a67a46', grain='#386653', grain_opacity=.4),
+    'dark': dict(bg='#18241f', panel='#1e2c25', ink='#e9e6d8', muted='#a5b0a1', line='#36473d', green='#91b49b', gold='#c6a273', grain='#e9e6d8', grain_opacity=.5),
 }
 USER = 'FelixJiashengFu'
 
@@ -48,7 +49,7 @@ def measure(s, size, font='serif', spacing=0):
 _GLYPHS = {}  # (font, glyph name) -> id; emitted once per document as <defs>, then referenced
 
 
-def text(s, x, y, size=20, fill='#273d35', font='serif', spacing=0, anchor='start', opacity=None):
+def text(s, x, y, size=20, fill='#273d35', font='serif', spacing=0, anchor='start', opacity=None, halo=None):
     f = FONTS[font]
     glyphs, cmap, scale = f.getGlyphSet(), f.getBestCmap(), size / f['head'].unitsPerEm
     names = [cmap.get(ord(ch), '.notdef') for ch in str(s)]
@@ -61,7 +62,11 @@ def text(s, x, y, size=20, fill='#273d35', font='serif', spacing=0, anchor='star
             uses += f'<use href="#{gid}" x="{pos:.0f}"/>' if pos else f'<use href="#{gid}"/>'
         pos += glyphs[name].width + spacing / scale
     op = f' opacity="{opacity}"' if opacity is not None else ''
-    return f'<g fill="{fill}"{op} transform="translate({x:.2f} {y:.2f}) scale({scale:.5f} {-scale:.5f})">{uses}</g>'
+    tf = f'transform="translate({x:.2f} {y:.2f}) scale({scale:.5f} {-scale:.5f})"'
+    out = f'<g fill="{fill}"{op} {tf}>{uses}</g>'
+    if halo:  # (colour, width in px): the line is first painted wider in the ground colour, to lift it off a texture
+        out = (f'<g fill="{halo[0]}" stroke="{halo[0]}" stroke-width="{halo[1] / scale:.0f}" stroke-linejoin="round" {tf}>{uses}</g>' + out)
+    return out
 
 
 def glyph_defs():
@@ -199,18 +204,35 @@ def equation(name, cx, cy, c, scale=2.0, max_width=None, max_height=None):
 
 # ---------------------------------------------------------------- header
 
+GRAIN = Path(__file__).resolve().parent / 'grain.png'  # 1-bit crop of the grain photograph, 1500 px wide
+
+
+def grain(c, w, h):
+    """The grain disc behind the name. The bitmap is used as a mask, so each theme tints it with its own
+    ink; it fades out below the name so that the equations stay on a clean ground."""
+    data = base64.b64encode(GRAIN.read_bytes()).decode()
+    return (f'<defs><mask id="grain" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
+            f'<image href="data:image/png;base64,{data}" x="100" y="0" width="1000" height="{h}" preserveAspectRatio="none"/></mask>'
+            f'<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{h}">'
+            f'<stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#fff"/>'
+            f'<stop offset=".7" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>'
+            f'<mask id="fademask" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask></defs>'
+            f'<g mask="url(#fademask)"><rect x="8" y="8" width="{w - 16}" height="{h - 16}" rx="5" fill="{c["grain"]}" opacity="{c["grain_opacity"]}" mask="url(#grain)"/></g>')
+
+
 def header(c):
     w, h = 1200, 466
     p = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
+    p += grain(c, w, h)
     p += f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
     kicker = 'MOLECULAR ML   ·   GENERATIVE MATERIALS   ·   NEURAL OPERATORS'
     kw = measure(kicker, 11, 'sans', 2.4)
-    p += text(kicker, 600, 52, 11, c['muted'], 'sans', 2.4, 'middle')
+    p += text(kicker, 600, 52, 11, c['muted'], 'sans', 2.4, 'middle', halo=(c['bg'], 5))
     p += f'<path d="M150 48H{600 - kw / 2 - 26:.1f}M{600 + kw / 2 + 26:.1f} 48H1050" stroke="{c["line"]}"/>'
     p += lozenge(600 - kw / 2 - 16, 48, 2.6, c['gold']) + lozenge(600 + kw / 2 + 16, 48, 2.6, c['gold'])
     p += text('Jiasheng Fu', 600, 170, 124, c['ink'], 'script', 0, 'middle')
     p += text('Pipelines that carry a molecule from a line of SMILES to an embedding, a crystal, or a trajectory.',
-              600, 252, 19.5, c['muted'], 'italic', 0, 'middle')
+              600, 252, 19.5, c['muted'], 'italic', 0, 'middle', halo=(c['bg'], 6))
     p += f'<path d="M380 286H588M612 286H820" stroke="{c["line"]}"/>' + lozenge(600, 286, 3.4, c['gold'])
     cols = [('zao-softmax', 'ZAO', 'BOLTZMANN CONFORMER WEIGHTS'),
             ('egmof-forward-short', 'EGMOF', 'FORWARD DIFFUSION'),

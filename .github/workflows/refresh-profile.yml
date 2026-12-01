@@ -1,4 +1,4 @@
-name: Refresh the chemistry study
+name: Refresh profile artwork
 
 on:
   schedule:
@@ -27,11 +27,11 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - name: Refresh the reading ledger
+      - name: Refresh the ledger
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update-stats.py
-      - name: Set out what is on the bench
+      - name: Redraw the recently pushed cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update-focus.py

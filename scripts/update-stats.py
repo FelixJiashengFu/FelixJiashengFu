@@ -44,29 +44,30 @@ def render(profile, calendar, asof):
     peak = max(monthly.values(), default=1) or 1
     for theme, c in THEMES.items():
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258" role="img" aria-labelledby="title desc">',
-             f'<title id="title">Jiasheng Fu — GitHub reading ledger</title>',
+             f'<title id="title">Jiasheng Fu: GitHub ledger</title>',
              f'<desc id="desc">{total} contributions in the past year, {profile["public_repos"]} public repositories, joined {profile["created_at"][:4]}. Monthly contributions from {next(iter(monthly))} to {next(reversed(monthly))}. Refreshed {asof}.</desc>',
              f'<rect x=".5" y=".5" width="1199" height="257" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>']
         def text(x, y, s, size=16, color=None, font='Arial, sans-serif', extra=''):
             p.append(f'<text x="{x}" y="{y}" fill="{color or c["ink"]}" font-family="{font}" font-size="{size}" {extra}>{html.escape(str(s))}</text>')
-        text(36, 34, 'A READING LEDGER', 12, c['muted'], extra='letter-spacing="2"')
+        text(36, 34, 'A YEAR OF COMMITS', 12, c['muted'], extra='letter-spacing="2"')
         text(36, 94, f'{total:,}', 47, c['green'], 'Georgia, serif')
         text(36, 120, 'contributions · past year', 14, c['muted'])
         text(325, 94, profile['public_repos'], 47, c['green'], 'Georgia, serif')
         text(325, 120, 'public repositories', 14, c['muted'])
         text(36, 170, 'Member since ' + profile['created_at'][:4], 15)
-        text(36, 206, 'Small entries. A growing body of work.', 16, c['muted'], 'Georgia, serif', 'font-style="italic"')
+        text(36, 206, 'Small commits. Long pipelines.', 16, c['muted'], 'Georgia, serif', 'font-style="italic"')
         p.append(f'<path d="M557 37V220" stroke="{c["line"]}"/>')
         text(598, 37, 'CONTRIBUTIONS BY MONTH', 12, c['muted'], extra='letter-spacing="1.4"')
         text(1164, 37, f'peak {peak}', 11, c['muted'], extra='text-anchor="end"')
+        step = min(44, 564 / len(monthly))  # the calendar can span 13 or 14 calendar months
         for i, (month, value) in enumerate(monthly.items()):
-            x = 600 + i * 44
+            x = round(600 + i * step, 1)
             height = max(2, value / peak * 108)
             fill = c['gold'] if i == len(monthly) - 1 else c['green']
-            p.append(f'<rect x="{x}" y="{173-height:.2f}" width="28" height="{height:.2f}" rx="2" fill="{fill}"><title>{month}: {value}</title></rect>')
+            p.append(f'<rect x="{x}" y="{173-height:.2f}" width="{step - 16:.1f}" height="{height:.2f}" rx="2" fill="{fill}"><title>{month}: {value}</title></rect>')
             if value:
-                text(x+14, 164-height, value, 10, c['muted'], extra='text-anchor="middle"')
-            text(x+14, 192, dt.date.fromisoformat(month+'-01').strftime('%b'), 10, c['muted'], extra='text-anchor="middle"')
+                text(x + (step - 16) / 2, 164-height, value, 10, c['muted'], extra='text-anchor="middle"')
+            text(x + (step - 16) / 2, 192, dt.date.fromisoformat(month+'-01').strftime('%b'), 10, c['muted'], extra='text-anchor="middle"')
         text(598, 226, f'{days[0]["date"]} → {days[-1]["date"]}  ·  refreshed {asof}', 11, c['muted'])
         p.append('</svg>')
         (ROOT / 'assets' / f'ledger-{theme}.svg').write_text('\n'.join(p))

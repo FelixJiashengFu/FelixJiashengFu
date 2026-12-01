@@ -530,7 +530,7 @@ FOCUS = _m.group(0) if _m else '<!-- focus:start -->\n<!-- focus:end -->'  # kep
 # parsed as a paragraph, which empties the <picture> and breaks both the link and the dark variant.
 cards = '\n\n'.join(f'<p><a href="{s["url"]}">{picture("pipeline-" + s["slug"], s["alt"])}</a></p>' for s in PIPELINES)
 
-readme = f'''<!-- Static artwork is kept in this repository. Daily contribution artwork is refreshed by GitHub Actions. -->
+readme = f'''<!-- Static artwork is kept in this repository. Contribution artwork is refreshed every two hours by GitHub Actions. -->
 <p align="center">{picture('header', 'Jiasheng Fu. Curious about what statistical mechanics, differential equations and neural models can teach one another.')}</p>
 
 ## Three ideas I keep returning to
@@ -566,7 +566,7 @@ I expect models that draw on all of this at once to do things none of them does 
 
 ## Ledger
 
-{picture('ledger', 'Contributions over the past year, public repositories, and monthly activity. Updated daily.')}
+{picture('ledger', 'Contributions over the past year, public repositories, and monthly activity. Refreshed every two hours.')}
 
 ## Recently pushed
 

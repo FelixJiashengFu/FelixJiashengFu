@@ -1,4 +1,4 @@
-<!-- Static artwork is kept in this repository. Daily contribution artwork is refreshed by GitHub Actions. -->
+<!-- Static artwork is kept in this repository. Contribution artwork is refreshed every two hours by GitHub Actions. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
@@ -61,7 +61,7 @@ I expect models that draw on all of this at once to do things none of them does 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/ledger-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/ledger-light.svg">
-  <img alt="Contributions over the past year, public repositories, and monthly activity. Updated daily." src="./assets/ledger-light.svg" width="100%">
+  <img alt="Contributions over the past year, public repositories, and monthly activity. Refreshed every two hours." src="./assets/ledger-light.svg" width="100%">
 </picture>
 
 ## Recently pushed

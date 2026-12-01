@@ -377,7 +377,9 @@ _old = README_PATH.read_text() if README_PATH.exists() else ''
 _m = re.search(r'<!-- focus:start -->.*?<!-- focus:end -->', _old, re.S)
 FOCUS = _m.group(0) if _m else '<!-- focus:start -->\n<!-- focus:end -->'  # kept as-is; refreshed by update-focus.py
 
-cards = '\n\n'.join(f'<a href="{s["url"]}">{picture("pipeline-" + s["slug"], s["alt"])}</a>' for s in PIPELINES)
+# Each card sits in a <p> so that Markdown treats it as one HTML block; a line that begins with <a> is
+# parsed as a paragraph, which empties the <picture> and breaks both the link and the dark variant.
+cards = '\n\n'.join(f'<p><a href="{s["url"]}">{picture("pipeline-" + s["slug"], s["alt"])}</a></p>' for s in PIPELINES)
 
 readme = f'''<!-- Static artwork is kept in this repository. Daily contribution artwork is refreshed by GitHub Actions. -->
 <p align="center">{picture('header', 'Jiasheng Fu. Molecular ML, generative materials, neural operators.')}</p>

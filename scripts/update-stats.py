@@ -55,7 +55,7 @@ def render(profile, calendar, asof):
         text(325, 94, profile['public_repos'], 47, c['green'], 'Georgia, serif')
         text(325, 120, 'public repositories', 14, c['muted'])
         text(36, 170, 'Member since ' + profile['created_at'][:4], 15)
-        text(36, 206, 'Small commits. Long pipelines.', 16, c['muted'], 'Georgia, serif', 'font-style="italic"')
+        text(36, 206, 'Notes kept while learning.', 16, c['muted'], 'Georgia, serif', 'font-style="italic"')
         p.append(f'<path d="M557 37V220" stroke="{c["line"]}"/>')
         text(598, 37, 'CONTRIBUTIONS BY MONTH', 12, c['muted'], extra='letter-spacing="1.4"')
         text(1164, 37, f'peak {peak}', 11, c['muted'], extra='text-anchor="end"')

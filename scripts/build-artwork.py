@@ -12,6 +12,7 @@ from pathlib import Path
 import base64
 import hashlib
 import html
+import math
 import os
 import re
 import subprocess
@@ -136,7 +137,12 @@ EQUATIONS = {
     'sno-symplectic-short': r'(D\Phi)^{\!\top}J\,(D\Phi)=J',
     'sno-shear': r'q\;\leftarrow\;q+\Delta t\,\bigl[\,\acc{\mathcal G_k}\,\varphi_k(\acc{\mathcal G_k}\,p)+\mathcal A_k\,p\,\bigr]',
     'sno-symplectic': r'(D\Phi)^{\!\top}J\,(D\Phi)=J,\qquad J=\begin{pmatrix}0&I\\-I&0\end{pmatrix}',
-    'sno-folding': r'\lambda_{\mathrm{hi}}=P^{\top}(W_{L-1}\cdots W_0)\,P,\qquad \acc{\lambda_m}=\operatorname{Re}\Bigl(P^{\top}\prod_{k=0}^{L-1}\bigl(W_k+R_k(m)\bigr)P\Bigr)',
+    'sno-folding': r'\lambda_{\mathrm{hi}}=P^{\top}(W_{L-1}\cdots W_0)\,P,\qquad \acc{\lambda_m}=\operatorname{Re}\Bigl(P^{\top}\bigl(W_{L-1}+R_{L-1}(m)\bigr)\cdots\bigl(W_0+R_0(m)\bigr)P\Bigr)',
+    # foundations figure
+    'qm-schrodinger': r'i\hbar\,\frac{\partial\psi}{\partial t}=\hat H\,\psi',
+    'qm-packet': r'\operatorname{Re}\psi(x)=e^{-x^{2}/2\sigma^{2}}\cos kx',
+    'cm-hamilton': r'\dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}',
+    'cm-pendulum': r'H=\tfrac{1}{2}\,p^{2}-\cos q',
 }
 _parsed = {}
 
@@ -190,16 +196,17 @@ def typeset(name):
     return _parsed[name]
 
 
-def equation(name, cx, cy, c, scale=2.0, max_width=None, max_height=None):
-    """Draws the equation centred on (cx, cy). One TeX point becomes `scale` pixels."""
+def equation(name, cx, cy, c, scale=2.0, max_width=None, max_height=None, anchor='middle', fill=None):
+    """Draws the equation centred on (cx, cy), or with its left or right edge at cx. One TeX point becomes `scale` pixels."""
     x, y, w, h, body = typeset(name)
+    cx += w * scale / 2 if anchor == 'start' else -w * scale / 2 if anchor == 'end' else 0
     if max_width:
         scale = min(scale, max_width / w)
     if max_height:
         scale = min(scale, max_height / h)
     tx, ty = cx - (x + w / 2) * scale, cy - (y + h / 2) * scale
     body = body.replace('ACCENT', c['gold'])
-    return f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale:.3f})" fill="{c["ink"]}">{body}</g>'
+    return f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale:.3f})" fill="{fill or c["ink"]}">{body}</g>'
 
 
 # ---------------------------------------------------------------- header
@@ -225,13 +232,13 @@ def header(c):
     p = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
     p += grain(c, w, h)
     p += f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
-    kicker = 'MOLECULAR ML   ·   GENERATIVE MATERIALS   ·   NEURAL OPERATORS'
+    kicker = 'STATISTICAL MECHANICS   ·   DIFFERENTIAL EQUATIONS   ·   NEURAL MODELS'
     kw = measure(kicker, 11, 'sans', 2.4)
     p += text(kicker, 600, 52, 11, c['muted'], 'sans', 2.4, 'middle', halo=(c['bg'], 5))
     p += f'<path d="M150 48H{600 - kw / 2 - 26:.1f}M{600 + kw / 2 + 26:.1f} 48H1050" stroke="{c["line"]}"/>'
     p += lozenge(600 - kw / 2 - 16, 48, 2.6, c['gold']) + lozenge(600 + kw / 2 + 16, 48, 2.6, c['gold'])
     p += text('Jiasheng Fu', 600, 170, 124, c['ink'], 'script', 0, 'middle')
-    p += text('Pipelines that carry a molecule from a line of SMILES to an embedding, a crystal, or a trajectory.',
+    p += text('Curious about what statistical mechanics, differential equations and neural models can teach one another.',
               600, 252, 19.5, c['muted'], 'italic', 0, 'middle', halo=(c['bg'], 6))
     p += f'<path d="M380 286H588M612 286H820" stroke="{c["line"]}"/>' + lozenge(600, 286, 3.4, c['gold'])
     cols = [('zao-softmax', 'ZAO', 'BOLTZMANN CONFORMER WEIGHTS'),
@@ -257,10 +264,10 @@ def header(c):
 
 PIPELINES = [
     dict(
-        slug='zao', number='01', category='PIPELINE   ·   4D MOLECULAR REPRESENTATION', meta='Python  ·  FastAPI  ·  MIT',
+        slug='zao', number='01', category='STATISTICAL MECHANICS   ·   4D MOLECULAR REPRESENTATION', meta='Python  ·  FastAPI  ·  MIT',
         title='zao-workbench', url=f'https://github.com/{USER}/zao-workbench',
-        subtitle='A desktop workbench that drives the ZAO 4D conformer foundation model from SMILES to property models.',
-        credit='Model and weights: SyntheticGestalt ZAO (222.7M parameters, frozen).  Workbench, engines and guides: mine.',
+        subtitle='A molecule is an ensemble of shapes, and this model is built to be told so.',
+        credit='Model and weights: SyntheticGestalt ZAO, 222.7M parameters, used frozen.  The repository is a workbench for exploring it.',
         stages=[('SMILES', 'standardise · desalt', '100 < MW < 1000 Da'),
                 ('10 conformers', 'ETKDGv3 + MMFF94', 'nvMolKit GPU · RDKit CPU'),
                 ('3D EGNN + 2D GIN', 'E(3)-equivariant, k = 16', '(B·K, 100, 256)'),
@@ -270,15 +277,15 @@ PIPELINES = [
                 ('Ensemble Transformer', '6 layers, d = 2048', '(B, 2048)'),
                 ('SVM + LightGBM', 'Optuna · scaffold-grouped CV', 'QSAR · screening')],
         rows=[(150, [('zao-boltzmann', 'BOLTZMANN CONFORMER WEIGHTS', 'Ten conformers per molecule, weighted by relative MMFF94 energy; low-energy conformers dominate.', 1.2),
-                     ('zao-cosine', 'EMBEDDING SIMILARITY', 'Cosine similarity of 2,048-d embeddings, drawn as the heatmap and PCA map.', 1)])],
+                     ('zao-cosine', 'EMBEDDING SIMILARITY', 'Cosine similarity between 2,048-d embeddings, drawn as the heatmap in the workbench.', 1)])],
         stack=['PyTorch', 'CUDA / MPS', 'nvMolKit', 'RDKit', 'WSL2', 'FastAPI', 'Optuna', 'LightGBM'],
         alt='zao-workbench: SMILES, ten conformers, 3D EGNN and 2D GIN, 64-query pooling, RBF Transformer, Boltzmann weights, ensemble Transformer, SVM and LightGBM. Equations: Boltzmann conformer weights and cosine similarity of embeddings.',
     ),
     dict(
-        slug='egmof', number='02', category='PIPELINE   ·   INVERSE DESIGN OF MOFS', meta='Rust  ·  Python  ·  MIT',
+        slug='egmof', number='02', category='DIFFUSION   ·   INVERSE DESIGN OF MOFS', meta='Rust  ·  Python  ·  MIT',
         title='EGMOF + egmof-rs', url=f'https://github.com/{USER}/EGMOF',
-        subtitle='From a target property to an assembled metal-organic framework, with inference moved into Rust.',
-        credit='Fork of Yeonghun1675/EGMOF (Han, Kang et al., Nature Communications 2026).  My addition: egmof-rs, a standalone Rust ONNX engine.',
+        subtitle='Generation as a physical process run backwards: noise in, a material out, steered by the property one wants.',
+        credit='Method: Han, Kang et al., Nature Communications 2026 (Yeonghun1675/EGMOF).  The fork adds egmof-rs, the same inference in Rust.',
         stages=[('Target property', 'e.g. hydrogen uptake', 'scalar condition c'),
                 ('Prop2Desc', '1D conditional DDPM', '1,000 reverse steps'),
                 ('183-d descriptor', '176 RAC + 7 Zeo++', 'Eq. 3'),
@@ -295,16 +302,16 @@ PIPELINES = [
         alt='EGMOF and egmof-rs: target property, Prop2Desc diffusion, 183-d descriptor, Desc2MOF Transformer, MOF2Desc validator, SELFIES linkers, PORMAKE assembly, ZAO screening. Equations: forward diffusion, reverse step, revised autocorrelations, weighted MSE.',
     ),
     dict(
-        slug='sno', number='03', category='PIPELINE   ·   SYMPLECTIC NEURAL OPERATORS', meta='Rust  ·  PyO3  ·  PyTorch',
+        slug='sno', number='03', category='HAMILTONIAN PDES   ·   SYMPLECTIC NEURAL OPERATORS', meta='Rust  ·  PyO3  ·  PyTorch',
         title='sno-rs', url=f'https://github.com/{USER}/sno-rs',
-        subtitle='Symplectic neural operators for Hamiltonian PDEs, mathematically hardened and compiled to Rust.',
-        credit='Built on Yeangmakara/SNO and Makara, Tanaka, Matsubara, Yaguchi (arXiv:2605.15881).  Speed-ups measured on Apple Silicon, 8 cores.',
+        subtitle='A network that cannot break the geometry of the equation it learns, whatever its weights.',
+        credit='Idea: Makara, Tanaka, Matsubara, Yaguchi, arXiv:2605.15881 (Yeangmakara/SNO).  The repository revisits its mathematics and moves the rollout into Rust.',
         stages=[('Hamiltonian PDE', 'wave · Klein-Gordon', 'Schrödinger · Maxwell'),
-                ('Rust dataset engine', 'RK45 · RK4 · Verlet · Yoshida4', '72-148× vs SciPy'),
+                ('Rust dataset engine', 'RK45 · RK4 · Verlet · Yoshida4', 'parallel across cores'),
                 ('SymplecticFNO1d', 'DST-I Dirichlet · FFT periodic', 'alternating shears · Eq. 1'),
-                ('Verification', 'self-adjoint < 1e-13', 'symplectic < 1e-12 · Eq. 2'),
+                ('Verification', 'self-adjoint and symplectic', 'to rounding error · Eq. 2'),
                 ('Spectral folding', 'L layers to K + 1 scalars', 'exact · Eq. 3'),
-                ('Rust rollout', '3,000 autoregressive steps', '23-47× vs Torch CPU')],
+                ('Rust rollout', 'thousands of autoregressive steps', 'one multiply per mode')],
         rows=[(140, [('sno-shear', 'ONE SHEAR BLOCK', 'A self-adjoint FNO wraps a pointwise MLP, plus a linear self-adjoint branch; q and p alternate.', 1.22),
                      ('sno-symplectic', 'SYMPLECTICITY, CHECKED BY AUTOGRAD', 'The exact Jacobian of the learned flow map preserves the canonical form.', 1)]),
               (148, [('sno-folding', 'EXACT SPECTRAL FOLDING', 'Each linear mixing matrix commutes with the spectral transform, so the operator collapses to scalar eigenvalues, computed once.', 1)])],
@@ -375,12 +382,132 @@ def pipeline_card(c, spec):
     return w, h, p
 
 
+# ---------------------------------------------------------------- foundations figure
+
+# What each model actually takes from the two mechanics. Every line is checked against the repository
+# named on its card (or, for MMFF94, against the force field's own literature).
+FOUNDATIONS = [
+    ('ZAO',
+     ('MMFF94, the force field behind every conformer', 'energy, was fitted to ab initio calculations.'),
+     ('Each conformer is relaxed on a classical energy', 'surface; that energy filters and weights it.')),
+    ('EGMOF',
+     ('New linkers are relaxed with GFN2-xTB; the', 'band-gap targets come from DFT (QMOF).'),
+     ('Hydrogen-uptake labels come from classical', 'grand-canonical Monte Carlo (RASPA).')),
+    ('SNO',
+     ('The Schrödinger equation is one of its PDEs:', 'Re ψ and Im ψ take the roles of q and p.'),
+     ('Hamilton’s equations and the symplectic form;', 'Verlet and Yoshida integrators make the data.')),
+]
+
+
+def foundations(c):
+    """Quantum mechanics above (Gaussian wave packets), classical mechanics below (the phase portrait of a
+    pendulum), the three models between. Both drawings are computed from their equations; the carrier wave
+    and three phase points move."""
+    w, h, x0, x1 = 1200, 668, 40, 1160
+    pitch = (x1 - x0) / 3
+    cols = [x0 + (i + .5) * pitch for i in range(3)]
+    p = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
+    p += f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
+    p += lozenge(x0 + 4, 44, 3.4, c['gold'])
+    p += text('FOUNDATIONS   ·   QUANTUM AND CLASSICAL MECHANICS', x0 + 20, 47, 10, c['muted'], 'sans', 1.5)
+    p += text('what each model borrows', x1, 47, 11, c['green'], 'sans', .3, 'end')
+    p += text('Two mechanics underneath', x0 - 1, 100, 38, c['ink'])
+    p += text('What each of the three takes from quantum mechanics, and what it takes from classical mechanics.', x0, 131, 16.5, c['muted'], 'italic')
+
+    # ---- quantum band: Re psi of three Gaussian wave packets, carrier moving under a fixed envelope
+    qy, amp, sigma = 252, 40, 60
+    p += text('QUANTUM MECHANICS', x0, 178, 10, c['gold'], 'sans', 1.8)
+    p += text('drawn:', x0, 197, 11.5, c['muted'], 'italic')
+    p += equation('qm-packet', x0 + 42, 193, c, 1.12, anchor='start', fill=c['muted'])
+    p += equation('qm-schrodinger', x1, 184, c, 1.75, anchor='end')
+    p += f'<path d="M{x0} {qy}H{x1}" stroke="{c["line"]}"/>'
+    frames = 8
+    for i, cx in enumerate(cols):
+        lam = (27, 20, 15)[i]                      # shorter wavelength, higher momentum, left to right
+        xs = [cx - 171 + 3 * n for n in range(115)]
+        env = [amp * math.exp(-(x - cx) ** 2 / (2 * sigma ** 2)) for x in xs]
+        for sign in (1, -1):
+            d = 'M' + 'L'.join(f'{x:.1f} {qy - sign * e:.1f}' for x, e in zip(xs, env))
+            p += f'<path d="{d}" fill="none" stroke="{c["gold"]}" stroke-width=".8" stroke-dasharray="2 3" opacity=".55"/>'
+        def wave(phase):
+            return 'M' + 'L'.join(f'{x:.1f} {qy - e * math.cos(2 * math.pi * (x - cx) / lam - phase):.1f}' for x, e in zip(xs, env))
+        values = ';'.join(wave(2 * math.pi * k / frames) for k in range(frames + 1))
+        p += (f'<path d="{wave(0)}" fill="none" stroke="{c["gold"]}" stroke-width="1.5" stroke-linejoin="round">'
+              f'<animate attributeName="d" dur="{2.6 + .5 * i:.1f}s" repeatCount="indefinite" values="{values}"/></path>')
+
+    # ---- the three models, with what flows down from above and up from below
+    ny = 398
+    for i, (name, qm, cm) in enumerate(FOUNDATIONS):
+        cx = cols[i]
+        p += f'<path d="M{cx - 4} 304L{cx} 309L{cx + 4} 304" stroke="{c["gold"]}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        for n, line in enumerate(qm):
+            p += text(line, cx, 331 + 17 * n, 12.5, c['ink'], 'sans', .1, 'middle', .88)
+        nw = measure(name, 25)
+        p += text(name, cx, ny + 8, 25, c['ink'], 'serif', 0, 'middle')
+        p += lozenge(round(cx - nw / 2 - 16, 1), ny, 3.2, c['gold']) + lozenge(round(cx + nw / 2 + 16, 1), ny, 3.2, c['gold'])
+        left = x0 if i == 0 else cols[i - 1] + measure(FOUNDATIONS[i - 1][0], 25) / 2 + 30
+        p += f'<path d="M{left:.1f} {ny}H{cx - nw / 2 - 30:.1f}" stroke="{c["line"]}"/>'
+        if i == 2:
+            p += f'<path d="M{cx + nw / 2 + 30:.1f} {ny}H{x1}" stroke="{c["line"]}"/>'
+        for n, line in enumerate(cm):
+            p += text(line, cx, 440 + 17 * n, 12.5, c['ink'], 'sans', .1, 'middle', .88)
+        p += f'<path d="M{cx - 4} 477L{cx} 472L{cx + 4} 477" stroke="{c["green"]}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+
+    # ---- classical band: phase portrait of a pendulum, H = p^2/2 - cos q, one well under each model
+    cy, ps, qs = 540, 19, 2 * math.pi / pitch       # pixels per unit of p; radians of q per pixel
+    def mom(E, q):
+        return math.sqrt(max(0.0, 2 * (E + math.cos(q))))
+    xs = [x0 + 2.0 * n for n in range(int((x1 - x0) / 2) + 1)]
+    sep = [2 * abs(math.cos((x - cols[0]) * qs / 2)) * ps for x in xs]
+    lobe = 'M' + 'L'.join(f'{x:.1f} {cy - v:.1f}' for x, v in zip(xs, sep)) + 'L' + 'L'.join(f'{x:.1f} {cy + v:.1f}' for x, v in zip(reversed(xs), reversed(sep))) + 'Z'
+    p += f'<path d="{lobe}" fill="{c["green"]}" opacity=".07"/>'
+    for sign in (1, -1):                               # separatrix
+        d = 'M' + 'L'.join(f'{x:.1f} {cy - sign * v:.1f}' for x, v in zip(xs, sep))
+        p += f'<path d="{d}" fill="none" stroke="{c["green"]}" stroke-width="1.3" opacity=".95"/>'
+    rot = {}
+    for E, op in ((1.45, .6), (2.1, .45), (2.9, .32)):  # rotations: the pendulum goes over the top
+        for sign in (1, -1):
+            pts = [(x, cy - sign * mom(E, (x - cols[0]) * qs) * ps) for x in xs]
+            rot[(E, sign)] = pts
+            p += f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in pts)}" fill="none" stroke="{c["green"]}" stroke-width="1" opacity="{op}"/>'
+    orbit = {}
+    for cx in cols:                                    # librations: closed orbits around each well
+        for E, op in ((-.8, .9), (-.35, .8), (.2, .7), (.68, .6)):
+            qmax = math.acos(-E)
+            qv = [-qmax + 2 * qmax * n / 60 for n in range(61)]
+            top = [(cx + q / qs, cy - mom(E, q) * ps) for q in qv]
+            bottom = [(cx + q / qs, cy + mom(E, q) * ps) for q in reversed(qv)]
+            d = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in top + bottom) + 'Z'
+            orbit[(cx, E)] = d
+            p += f'<path d="{d}" fill="none" stroke="{c["green"]}" stroke-width="1" opacity="{op}"/>'
+        p += f'<circle cx="{cx:.1f}" cy="{cy}" r="1.8" fill="{c["green"]}"/>'
+    for i, cx in enumerate(cols):                      # one phase point per well, moving clockwise as q-dot = p requires
+        p += (f'<circle r="3.4" fill="{c["gold"]}"><animateMotion dur="{7 + 1.5 * i:.1f}s" begin="-{1.3 * i:.1f}s" repeatCount="indefinite" '
+              f'path="{orbit[(cx, .2)]}"/></circle>')
+    over = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in rot[(2.1, 1)])
+    back = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in reversed(rot[(2.1, -1)]))
+    p += f'<circle r="2.6" fill="{c["gold"]}" opacity=".85"><animateMotion dur="15s" repeatCount="indefinite" path="{over}"/></circle>'
+    p += f'<circle r="2.6" fill="{c["gold"]}" opacity=".85"><animateMotion dur="15s" begin="-6s" repeatCount="indefinite" path="{back}"/></circle>'
+    p += text('CLASSICAL MECHANICS', x0, 622, 10, c['gold'], 'sans', 1.8)
+    p += text('drawn:', x0, 641, 11.5, c['muted'], 'italic')
+    p += equation('cm-pendulum', x0 + 42, 637, c, 1.12, anchor='start', fill=c['muted'])
+    p += equation('cm-hamilton', x1, 628, c, 1.75, anchor='end')
+    return w, h, p
+
+
 # ---------------------------------------------------------------- write files
+
+FOUNDATIONS_ALT = ('Quantum mechanics above, drawn as three Gaussian wave packets with the Schrödinger equation; classical mechanics below, '
+                   'drawn as the phase portrait of a pendulum with Hamilton’s equations; the three models between. '
+                   + ' '.join(f'{name}: from quantum mechanics, {" ".join(qm)} From classical mechanics, {" ".join(cm)}' for name, qm, cm in FOUNDATIONS))
+
 
 for theme, c in PALETTES.items():
     w, h, p = header(c)
     (ASSETS / f'header-{theme}.svg').write_text(svg(w, h, 'Jiasheng Fu', p,
-        'Jiasheng Fu, set in a script hand. Molecular ML, generative materials, neural operators. Three equations: Boltzmann conformer weights (ZAO), forward diffusion (EGMOF), and the symplectic flow-map condition (SNO).'))
+        'Jiasheng Fu, set in a script hand. Statistical mechanics, differential equations, neural models. Three equations: Boltzmann conformer weights (ZAO), forward diffusion (EGMOF), and the symplectic flow-map condition (SNO).'))
+    w, h, p = foundations(c)
+    (ASSETS / f'foundations-{theme}.svg').write_text(svg(w, h, 'Two mechanics underneath', p, FOUNDATIONS_ALT))
     for spec in PIPELINES:
         w, h, p = pipeline_card(c, spec)
         (ASSETS / f'pipeline-{spec["slug"]}-{theme}.svg').write_text(svg(w, h, spec['title'], p, spec['alt']))
@@ -404,21 +531,37 @@ FOCUS = _m.group(0) if _m else '<!-- focus:start -->\n<!-- focus:end -->'  # kep
 cards = '\n\n'.join(f'<p><a href="{s["url"]}">{picture("pipeline-" + s["slug"], s["alt"])}</a></p>' for s in PIPELINES)
 
 readme = f'''<!-- Static artwork is kept in this repository. Daily contribution artwork is refreshed by GitHub Actions. -->
-<p align="center">{picture('header', 'Jiasheng Fu. Molecular ML, generative materials, neural operators.')}</p>
+<p align="center">{picture('header', 'Jiasheng Fu. Curious about what statistical mechanics, differential equations and neural models can teach one another.')}</p>
 
 <p align="center">
-  <b>I build the pipelines around scientific models.</b><br>
-  Conformers on the GPU, diffusion over descriptors, operators that keep their symplectic form,<br>
-  and the Rust that makes each of them fast enough to use.
+  <b>Three subjects that keep turning out to be one.</b><br>
+  Statistical mechanics says which states matter. Differential equations say how they move.<br>
+  Neural models can learn both, and learn better when told what the other two already know.
 </p>
 
-## Pipelines
+## Three ideas I keep returning to
 
-<sub>Each card reads left to right as the pipeline runs. The equations are the ones the code implements.</sub>
+<sub>Each card follows one model from input to output, with its equations at the centre. The models belong to their authors, who are named on each card.</sub>
 
 {cards}
 
-<p align="center"><sub>The pipelines connect: linkers generated by <a href="https://github.com/{USER}/EGMOF">EGMOF</a> are capped and passed to <a href="https://github.com/{USER}/zao-workbench">zao-workbench</a> for 4D screening, and the Rust engines in <a href="https://github.com/{USER}/EGMOF/tree/main/egmof-rs">egmof-rs</a> and <a href="https://github.com/{USER}/sno-rs">sno-rs</a> share one idea: train in PyTorch, run in Rust.</sub></p>
+## Two mechanics underneath
+
+<sub>Quantum mechanics above, classical mechanics below, the three models between. Each line names something the model really borrows.</sub>
+
+<p>{picture('foundations', FOUNDATIONS_ALT)}</p>
+
+## What they taught me
+
+- **From ZAO:** a representation improves when it respects the ensemble. Ten conformers weighted by energy say more about a molecule than one drawing of it.
+- **From EGMOF:** generation can be posed as physics run in reverse, and a well-chosen intermediate description turns one hard inverse problem into two easier ones.
+- **From SNO:** a property built into the architecture is kept exactly; a property asked for in the loss is only kept approximately.
+
+## What I hope to see
+
+These ideas were developed apart, and I think they belong together. The forward process of a diffusion model is, in its continuous limit, a stochastic differential equation; its density follows a Fokker–Planck equation, and that is the same mathematics statistical mechanics uses for relaxation toward equilibrium. A map that preserves symplectic structure is what molecular dynamics has relied on for decades to stay stable over long runs.
+
+I expect models that draw on all of this at once to do things none of them does alone, in ways that are hard to predict from here. Molecules and materials are where I would most like to see it tried, and I would like to help find out what happens.
 
 ## Ledger
 

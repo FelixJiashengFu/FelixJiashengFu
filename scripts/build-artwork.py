@@ -533,12 +533,6 @@ cards = '\n\n'.join(f'<p><a href="{s["url"]}">{picture("pipeline-" + s["slug"], 
 readme = f'''<!-- Static artwork is kept in this repository. Daily contribution artwork is refreshed by GitHub Actions. -->
 <p align="center">{picture('header', 'Jiasheng Fu. Curious about what statistical mechanics, differential equations and neural models can teach one another.')}</p>
 
-<p align="center">
-  <b>Three subjects that keep turning out to be one.</b><br>
-  Statistical mechanics says which states matter. Differential equations say how they move.<br>
-  Neural models can learn both, and learn better when told what the other two already know.
-</p>
-
 ## Three ideas I keep returning to
 
 <sub>Each card follows one model from input to output, with its equations at the centre. The models belong to their authors, who are named on each card.</sub>

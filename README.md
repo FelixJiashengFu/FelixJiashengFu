@@ -69,15 +69,15 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-rs"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="chem-rs: Rust (PyO3) acceleration for the Python chemistry stack: drop-ins for 26 libraries (formulas, SMILES/SELFIES, MS, NMR, materials, QC tooling, free energy; LGPL/GPL ports in separate packages), 57 profiled" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-rs"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="chem-rs: Rust (PyO3) acceleration for the Python chemistry stack: drop-ins for 26 libraries (formulas, SMILES/SELFIES, MS, NMR, materials, QC tooling, free energy; LGPL/GPL ports in separate packages), 57 profiled" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>

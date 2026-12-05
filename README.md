@@ -69,27 +69,27 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/professor-voznyy-research"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="professor-voznyy-research: Bilingual (/EN) research atlas of Prof. Oleksandr (Alex) Voznyy: publications, chemistry, device physics and math" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="paper-orchestra-studio: Local AI-native scientific writing &amp; LaTeX workbench: multi-agent PaperOrchestra pipeline, Tauri desktop app with SyncTeX editor, 19 venue templates, submission audits, Zotero/Overleaf sync. Ships as plugins for Claude Code, Antigravity, Codex, Qoder &amp; WorkBuddy (24 MCP tools, 12 skills)." src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/professor-voznyy-research"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="professor-voznyy-research: Bilingual (/EN) research atlas of Prof. Oleksandr (Alex) Voznyy: publications, chemistry, device physics and math" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/pde-visualization"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="pde-visualization: Interactive PDE visualization library: categorized, offline-ready lessons with simulations, proofs, and numerical verification." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/capture-to-drive"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/pde-visualization"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="capture-to-drive: Paste screenshots into your Google Drive sync folder on macOS and Windows." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="pde-visualization: Interactive PDE visualization library: categorized, offline-ready lessons with simulations, proofs, and numerical verification." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

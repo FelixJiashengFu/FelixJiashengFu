@@ -69,15 +69,15 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-haoba-mode"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-chem-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="dsh-haoba-mode: Max-effort mode switch for DeepSeek Harness" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="open-chem-index: OpenChemIndex · 36,000+ chemistry tools across 13 platforms, 14 domains (62 subfields) &amp; 27 channels — weekly auto-sync, Liquid Glass web atlas, sub-60ms bilingual ZH/EN search &amp; verified methodology" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-chem-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-haoba-mode"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="open-chem-index: OpenChemIndex · 34,281 chemistry tools across 13 platforms, 14 domains (62 subfields) &amp; 27 channels — weekly auto-sync, sub-60ms bilingual ZH/EN search &amp; verified methodology" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="dsh-haoba-mode: Max-effort mode switch for DeepSeek Harness" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>

@@ -69,10 +69,10 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-chem-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-recent-deliverables"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="open-chem-index: OpenChemIndex · 36,000+ chemistry tools across 13 platforms, 14 domains (62 subfields) &amp; 27 channels — weekly auto-sync, Liquid Glass web atlas, sub-60ms bilingual ZH/EN search &amp; verified methodology" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="dsh-recent-deliverables: Claude-style recent deliverables panel for DeepSeek Harness (dsh)" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
 <td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-haoba-mode"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
@@ -86,10 +86,10 @@ I expect models that draw on all of this at once to do things none of them does 
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
   <img alt="uoft-digital-twin: 3D digital twin of the University of Toronto St. George campus from OpenStreetMap: real sun and shadows, lane markings, crosswalks, streetcars, statues, simulated occupancy and energy (English / )" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-recent-deliverables"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="dsh-recent-deliverables: Claude-style recent deliverables panel for DeepSeek Harness (dsh)" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

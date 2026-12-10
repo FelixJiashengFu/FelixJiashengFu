@@ -69,27 +69,27 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ollama-hud"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="particle-rust: GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="ollama-hud: Web &amp; TUI · Prometheus· Fighter-jet HUD &amp; TUI for Ollama LLMs in Rust" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/decoupled-gtl"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="decoupled-gtl: Decoupled GNN transfer learning for extrapolative materials property prediction" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/capture-to-drive"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="capture-to-drive: Paste screenshots into your Google Drive sync folder on macOS and Windows." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dsh-recent-deliverables"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/pde-visualization"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="dsh-recent-deliverables: Claude-style recent deliverables panel for DeepSeek Harness (dsh)" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="pde-visualization: Interactive PDE visualization library: categorized, offline-ready lessons with simulations, proofs, and numerical verification." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

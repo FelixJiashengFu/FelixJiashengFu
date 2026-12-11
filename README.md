@@ -69,27 +69,27 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/NMR-READ"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="NMR-READ: NMR-READ: Pure-Rust multi-vendor NMR reader, node-graph processor &amp; denoising studio (Desktop + WebAssembly)" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="particle-rust: GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/figwright"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="particle-rust: GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="figwright: Figwright — open-source AI figure workshop for research: text or sketch to editable SVG/PPTX, flowcharts, data plots, bitmap vectorizer. Bring your own model." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/capture-to-drive"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="capture-to-drive: Paste screenshots into your Google Drive sync folder on macOS and Windows." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/ollama-hud"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/NMR-READ"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="ollama-hud: Web &amp; TUI · Prometheus· Fighter-jet HUD &amp; TUI for Ollama LLMs in Rust" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="NMR-READ: NMR-READ: Pure-Rust multi-vendor NMR reader, node-graph processor &amp; denoising studio (Desktop + WebAssembly)" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

@@ -69,15 +69,15 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/ollama-hud"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/NMR-READ"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="ollama-hud: Web &amp; TUI · Prometheus· Fighter-jet HUD &amp; TUI for Ollama LLMs in Rust" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="NMR-READ: NMR-READ: Pure-Rust multi-vendor NMR reader, node-graph processor &amp; denoising studio (Desktop + WebAssembly)" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/decoupled-gtl"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="decoupled-gtl: Decoupled GNN transfer learning for extrapolative materials property prediction" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="particle-rust: GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
@@ -86,10 +86,10 @@ I expect models that draw on all of this at once to do things none of them does 
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
   <img alt="capture-to-drive: Paste screenshots into your Google Drive sync folder on macOS and Windows." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/pde-visualization"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ollama-hud"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="pde-visualization: Interactive PDE visualization library: categorized, offline-ready lessons with simulations, proofs, and numerical verification." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="ollama-hud: Web &amp; TUI · Prometheus· Fighter-jet HUD &amp; TUI for Ollama LLMs in Rust" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

@@ -72,24 +72,24 @@ I expect models that draw on all of this at once to do things none of them does 
 <td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="particle-rust: GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="particle-rust: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench with a multi-agent pipeline, Tauri desktop app, SyncTeX, 19 venue templates, Zotero/Overleaf sync, citation trails, evidence search and submission audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy, Muse and DeepSeek Harness (DSH) (29 model-visible Python MCP tools, 19 shared skills)." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/keybox"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench with a multi-agent pipeline, Tauri desktop app, SyncTeX, 19 venue templates, Zotero/Overleaf sync, citation trails, evidence search and submission audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy and Muse (29 model-visible Python MCP tools, 19 shared skills)." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="keybox: KeyBox - encrypted API key vault for Windows and macOS" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/figwright"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="figwright: Figwright — open-source AI figure workshop for research: text or sketch to editable SVG/PPTX, flowcharts, data plots, bitmap vectorizer. Bring your own model." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

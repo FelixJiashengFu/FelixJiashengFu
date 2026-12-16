@@ -211,49 +211,52 @@ def equation(name, cx, cy, c, scale=2.0, max_width=None, max_height=None, anchor
 GRAIN = Path(__file__).resolve().parent / 'grain.png'  # 1-bit crop of the grain photograph, 1500 px wide
 
 
-def grain(c, w, h):
+def grain(c, w, h, name_y):
     """The grain disc behind the name. The bitmap is used as a mask, so each theme tints it with its own
-    ink; it fades out below the name so that the equations stay on a clean ground."""
+    ink. Keep the 1500 × 699 texture at its original aspect ratio as the banner grows."""
     data = base64.b64encode(GRAIN.read_bytes()).decode()
+    top = name_y - 170
     return (f'<defs><mask id="grain" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
-            f'<image href="data:image/png;base64,{data}" x="100" y="0" width="1000" height="{h}" preserveAspectRatio="none"/></mask>'
-            f'<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{h}">'
-            f'<stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#fff"/>'
-            f'<stop offset=".7" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>'
+            f'<image href="data:image/png;base64,{data}" x="100" y="{top}" width="1000" height="466"/></mask>'
+            f'<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{top + 466}">'
+            f'<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".21" stop-color="#fff"/>'
+            f'<stop offset=".52" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".28"/>'
+            f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<mask id="fademask" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask></defs>'
             f'<g mask="url(#fademask)"><rect x="8" y="8" width="{w - 16}" height="{h - 16}" rx="5" fill="{c["grain"]}" opacity="{c["grain_opacity"]}" mask="url(#grain)"/></g>')
 
 
 def header(c):
-    w, h = 1200, 466
+    w, h = 1200, 568
+    kicker_y, name_y, tagline_y = 74, 232, 330
+    divider_y, label_y = 368, 412
     p = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
-    p += grain(c, w, h)
+    p += grain(c, w, h, name_y)
     p += f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
     kicker = 'DENSITY FUNCTIONAL THEORY   ·   EXCHANGE AND CORRELATION   ·   1927–2026'
     kw = measure(kicker, 11, 'sans', 2.4)
-    p += text(kicker, 600, 52, 11, c['muted'], 'sans', 2.4, 'middle', halo=(c['bg'], 5))
-    p += f'<path d="M150 48H{600 - kw / 2 - 26:.1f}M{600 + kw / 2 + 26:.1f} 48H1050" stroke="{c["line"]}"/>'
-    p += lozenge(600 - kw / 2 - 16, 48, 2.6, c['gold']) + lozenge(600 + kw / 2 + 16, 48, 2.6, c['gold'])
-    p += text('Jiasheng Fu', 600, 170, 124, c['ink'], 'script', 0, 'middle')
-    p += text(TAGLINE,
-              600, 252, 19.5, c['muted'], 'italic', 0, 'middle', halo=(c['bg'], 6))
-    p += f'<path d="M380 286H588M612 286H820" stroke="{c["line"]}"/>' + lozenge(600, 286, 3.4, c['gold'])
+    p += text(kicker, 600, kicker_y + 4, 11, c['muted'], 'sans', 2.4, 'middle', halo=(c['bg'], 5))
+    p += f'<path d="M150 {kicker_y}H{600 - kw / 2 - 26:.1f}M{600 + kw / 2 + 26:.1f} {kicker_y}H1050" stroke="{c["line"]}"/>'
+    p += lozenge(600 - kw / 2 - 16, kicker_y, 2.6, c['gold']) + lozenge(600 + kw / 2 + 16, kicker_y, 2.6, c['gold'])
+    p += text('Jiasheng Fu', 600, name_y, 124, c['ink'], 'script', 0, 'middle')
+    p += text(TAGLINE, 600, tagline_y, 19.5, c['muted'], 'italic', 0, 'middle', halo=(c['bg'], 6))
+    p += f'<path d="M380 {divider_y}H588M612 {divider_y}H820" stroke="{c["line"]}"/>' + lozenge(600, divider_y, 3.4, c['gold'])
     cols = [('ks-split', '1965', 'KOHN–SHAM'),
             ('pbe-zero', '1996', 'PBE EXCHANGE'),
             ('h-charge', '2021', 'DM21  ·  HYDROGEN TARGET')]
     for i, (eq, who, what) in enumerate(cols):
         cx = 40 + (i + .5) * 1120 / 3
         if i:
-            p += f'<path d="M{cx - 1120 / 6:.1f} 316V410" stroke="{c["line"]}"/>'
+            p += f'<path d="M{cx - 1120 / 6:.1f} {label_y - 14}v94" stroke="{c["line"]}"/>'
         ww, gap = measure(who, 10, 'sans', 1.8), 12
         total = ww + gap + 5 + gap + measure(what, 10, 'sans', 1.8)
         x0 = cx - total / 2
-        p += text(who, x0, 330, 10, c['gold'], 'sans', 1.8)
-        p += lozenge(x0 + ww + gap + 2.5, 326.5, 2, c['gold'], .8)
-        p += text(what, x0 + ww + gap + 5 + gap, 330, 10, c['muted'], 'sans', 1.8)
-        p += equation(eq, cx, 376, c, 2.05, 320)
+        p += text(who, x0, label_y, 10, c['gold'], 'sans', 1.8)
+        p += lozenge(x0 + ww + gap + 2.5, label_y - 3.5, 2, c['gold'], .8)
+        p += text(what, x0 + ww + gap + 5 + gap, label_y, 10, c['muted'], 'sans', 1.8)
+        p += equation(eq, cx, label_y + 46, c, 2.05, 320)
     stack = 'THOMAS–FERMI   ·   DIRAC   ·   KOHN–SHAM   ·   PBE   ·   DM21   ·   SKALA'
-    p += text(stack, 600, 440, 10, c['green'], 'sans', 2, 'middle')
+    p += text(stack, 600, h - 44, 10, c['green'], 'sans', 2, 'middle')
     return w, h, p
 
 

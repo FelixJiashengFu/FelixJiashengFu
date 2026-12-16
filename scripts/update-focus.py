@@ -4,7 +4,7 @@
 Picks the four public, non-fork, non-archived repositories most recently pushed
 to, draws one card per repository in both themes, and rewrites the block between
 the focus markers in README.md. Skipped: the profile repository itself, the
-repositories that already have a pipeline card, and repositories whose
+project featured in the profile chapters, and repositories whose
 description has no English part (the profile is set in English only).
 Uses only Python's standard library; only public repository data is read.
 """
@@ -27,7 +27,7 @@ THEMES = {
 }
 SANS = "Arial, Helvetica, sans-serif"
 SERIF = "Georgia, 'Times New Roman', serif"
-FEATURED = {'zao-workbench', 'egmof', 'sno-rs'}  # already shown as pipeline cards
+FEATURED = {'exc-functional-history'}  # linked from the header and all three chapters
 CJK = re.compile('[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]')
 START, END = '<!-- focus:start -->', '<!-- focus:end -->'
 

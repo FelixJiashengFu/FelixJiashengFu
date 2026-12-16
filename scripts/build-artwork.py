@@ -1,7 +1,7 @@
 """Builds the static artwork (script-lettered header, three pipeline cards) and README.md.
 
 Everything is typography: text and equations are converted to outline paths, so the SVGs
-do not depend on the visitor's fonts. There are no illustrations.
+do not depend on the visitor's fonts. The one-electron plots are computed in atomic units.
 
 Needs Python `fonttools`, the macOS fonts Georgia, Georgia Italic, Arial and Snell Roundhand
 (set FONT_DIR to a folder holding them on another machine), and, only when an equation is
@@ -54,6 +54,8 @@ def text(s, x, y, size=20, fill='#273d35', font='serif', spacing=0, anchor='star
     f = FONTS[font]
     glyphs, cmap, scale = f.getGlyphSet(), f.getBestCmap(), size / f['head'].unitsPerEm
     names = [cmap.get(ord(ch), '.notdef') for ch in str(s)]
+    if '.notdef' in names:
+        raise ValueError(f'Unsupported character in {font}: {s!r}')
     width = measure(s, size, font, spacing)
     x -= width if anchor == 'end' else width / 2 if anchor == 'middle' else 0
     uses, pos = '', 0
@@ -121,28 +123,23 @@ $\displaystyle %s$
 \end{document}
 '''
 
-# Each equation is taken from the repository it is shown with (README, source or architecture notes).
+# Atomic units throughout. References and conventions are in MAINTENANCE.md.
 EQUATIONS = {
-    # zao-workbench · docs/architecture: "w = softmax(-(E - E_min) / T)", T = 1.0, 10 conformers
-    'zao-softmax': r'w=\operatorname{softmax}\bigl(-(E-E_{\min})/T\bigr)',
-    'zao-boltzmann': r'\acc{w_k}=\frac{\exp\!\bigl[-(E_k-E_{\min})/T\,\bigr]}{\sum_{j=1}^{10}\exp\!\bigl[-(E_j-E_{\min})/T\,\bigr]}',
-    'zao-cosine': r'S_{ij}=\frac{\langle z_i,\,z_j\rangle}{\lVert z_i\rVert\,\lVert z_j\rVert},\qquad \acc{z_i}\in\mathbb{R}^{2048}',
-    # EGMOF · README section 4.1 (Prop2Desc), 3.1 (RAC), 4.3 (WMSE)
-    'egmof-forward-short': r'x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\;\epsilon',
-    'egmof-forward': r'x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\;\epsilon,\qquad \bar\alpha_t=\prod_{s=1}^{t}(1-\beta_s)',
-    'egmof-reverse': r'x_{t-1}=\frac{1}{\sqrt{\alpha_t}}\Bigl(x_t-\frac{1-\alpha_t}{\sqrt{1-\bar\alpha_t}}\,\acc{\epsilon_\theta}(x_t,t,c)\Bigr)+\sigma_t z',
-    'egmof-rac': r'\begin{aligned}P_d(\mathcal S,p)&=\sum_{i\in\mathcal S}\sum_{j\in\mathcal G}p_i\,p_j\,\delta(d_{ij},d)\\[2pt] D_d(\mathcal S,p)&=\sum_{i\in\mathcal S}\sum_{j\in\mathcal G}(p_i-p_j)\,\delta(d_{ij},d)\end{aligned}',
-    'egmof-wmse': r'\mathrm{WMSE}(x,\hat x)=\frac{\sum_{d=1}^{183}\acc{w_d}\,(\hat x_d-x_d)^2}{\sum_{d=1}^{183}\acc{w_d}}',
-    # sno-rs · python/sno_rs/models/sno.py (forward), verify.py (check_symplecticity), README (spectral folding)
-    'sno-symplectic-short': r'(D\Phi)^{\!\top}J\,(D\Phi)=J',
-    'sno-shear': r'q\;\leftarrow\;q+\Delta t\,\bigl[\,\acc{\mathcal G_k}\,\varphi_k(\acc{\mathcal G_k}\,p)+\mathcal A_k\,p\,\bigr]',
-    'sno-symplectic': r'(D\Phi)^{\!\top}J\,(D\Phi)=J,\qquad J=\begin{pmatrix}0&I\\-I&0\end{pmatrix}',
-    'sno-folding': r'\lambda_{\mathrm{hi}}=P^{\top}(W_{L-1}\cdots W_0)\,P,\qquad \acc{\lambda_m}=\operatorname{Re}\Bigl(P^{\top}\bigl(W_{L-1}+R_{L-1}(m)\bigr)\cdots\bigl(W_0+R_0(m)\bigr)P\Bigr)',
-    # foundations figure
-    'qm-schrodinger': r'i\hbar\,\frac{\partial\psi}{\partial t}=\hat H\,\psi',
-    'qm-packet': r'\operatorname{Re}\psi(x)=e^{-x^{2}/2\sigma^{2}}\cos kx',
-    'cm-hamilton': r'\dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}',
-    'cm-pendulum': r'H=\tfrac{1}{2}\,p^{2}-\cos q',
+    'ks-split': r'E_{xc}[\rho]=F[\rho]-T_s[\rho]-E_H[\rho]',
+    'ks-orbitals': r'\rho(\mathbf r)=\sum_{i\in\mathrm{occ}}|\phi_i(\mathbf r)|^2',
+    'ks-energy': r'F[\rho]=T_s[\rho]+E_H[\rho]+\acc{E_{xc}[\rho]}',
+    'pbe-zero': r'F_x(s)=1+\mu s^2+O(s^4)',
+    'pbe-gradient': r's=\frac{|\nabla\rho|}{2k_F\rho},\qquad k_F=(3\pi^2\rho)^{1/3}',
+    'pbe-energy': r'E_x^{\rm PBE}=-C_x\!\int\!\rho^{4/3}\,\acc{F_x(s)}\,d^3r',
+    'pbe-factor': r'F_x(s)=1+\kappa-\frac{\kappa}{1+\acc{\mu}\,s^2/\kappa},\qquad \kappa=0.804',
+    'pbe-curvature': r'\begin{aligned}F_x^{\prime\prime}(0)&=2\mu\\[5pt]\mu_{\rm PBE}&\simeq 0.21951,\qquad\acc{\mu_{\rm PBEsol}}=\frac{10}{81}\end{aligned}',
+    'h-charge': r'E(q,0)=-q/2,\quad 0\le q\le 1',
+    'h-linear': r'E(q,0)=(1-q)E(0,0)+qE(1,0)=\acc{-q/2}',
+    'h-spin': r'E(1-t,t)=E(1,0)=\acc{-1/2}',
+    'h-plane': r'E(n_{\uparrow},n_{\downarrow})=-\tfrac12\acc{(n_{\uparrow}+n_{\downarrow})},\qquad n_{\uparrow},n_{\downarrow}\geq 0,\quad n_{\uparrow}+n_{\downarrow}\leq 1',
+    'atom-radial': r'P_Z(r)=4Z^3 r^2 e^{-2Zr}',
+    'atom-exact': r'E_H=-E_x^{\rm exact}=\frac{5Z}{16}',
+    'atom-error': r'\Delta_x=E_H+E_x^{\rm LSDA}',
 }
 _parsed = {}
 
@@ -232,18 +229,18 @@ def header(c):
     p = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
     p += grain(c, w, h)
     p += f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
-    kicker = 'STATISTICAL MECHANICS   ·   DIFFERENTIAL EQUATIONS   ·   NEURAL MODELS'
+    kicker = 'DENSITY FUNCTIONAL THEORY   ·   EXCHANGE AND CORRELATION   ·   1927–2026'
     kw = measure(kicker, 11, 'sans', 2.4)
     p += text(kicker, 600, 52, 11, c['muted'], 'sans', 2.4, 'middle', halo=(c['bg'], 5))
     p += f'<path d="M150 48H{600 - kw / 2 - 26:.1f}M{600 + kw / 2 + 26:.1f} 48H1050" stroke="{c["line"]}"/>'
     p += lozenge(600 - kw / 2 - 16, 48, 2.6, c['gold']) + lozenge(600 + kw / 2 + 16, 48, 2.6, c['gold'])
     p += text('Jiasheng Fu', 600, 170, 124, c['ink'], 'script', 0, 'middle')
-    p += text('Curious about what statistical mechanics, differential equations and neural models can teach one another.',
+    p += text(TAGLINE,
               600, 252, 19.5, c['muted'], 'italic', 0, 'middle', halo=(c['bg'], 6))
     p += f'<path d="M380 286H588M612 286H820" stroke="{c["line"]}"/>' + lozenge(600, 286, 3.4, c['gold'])
-    cols = [('zao-softmax', 'ZAO', 'BOLTZMANN CONFORMER WEIGHTS'),
-            ('egmof-forward-short', 'EGMOF', 'FORWARD DIFFUSION'),
-            ('sno-symplectic-short', 'SNO', 'SYMPLECTIC FLOW MAP')]
+    cols = [('ks-split', '1965', 'KOHN–SHAM'),
+            ('pbe-zero', '1996', 'PBE EXCHANGE'),
+            ('h-charge', '2021', 'DM21  ·  HYDROGEN TARGET')]
     for i, (eq, who, what) in enumerate(cols):
         cx = 40 + (i + .5) * 1120 / 3
         if i:
@@ -255,68 +252,66 @@ def header(c):
         p += lozenge(x0 + ww + gap + 2.5, 326.5, 2, c['gold'], .8)
         p += text(what, x0 + ww + gap + 5 + gap, 330, 10, c['muted'], 'sans', 1.8)
         p += equation(eq, cx, 376, c, 2.05, 320)
-    stack = 'PYTORCH   ·   RUST   ·   ONNX RUNTIME   ·   CUDA / MPS   ·   RDKIT   ·   PYO3'
+    stack = 'THOMAS–FERMI   ·   DIRAC   ·   KOHN–SHAM   ·   PBE   ·   DM21   ·   SKALA'
     p += text(stack, 600, 440, 10, c['green'], 'sans', 2, 'middle')
     return w, h, p
 
 
 # ---------------------------------------------------------------- pipeline cards
 
+ATLAS = 'https://felixjiashengfu.github.io/exc-functional-history/?lang=en'
+REPO = f'https://github.com/{USER}/exc-functional-history'
+TAGLINE = 'How much can we learn about interacting electrons from their density alone?'
+HEADER_ALT = f'Jiasheng Fu. {TAGLINE} A history of exchange and correlation in density functional theory, 1927–2026.'
+
 PIPELINES = [
     dict(
-        slug='zao', number='01', category='STATISTICAL MECHANICS   ·   4D MOLECULAR REPRESENTATION', meta='Python  ·  FastAPI  ·  MIT',
-        title='zao-workbench', url=f'https://github.com/{USER}/zao-workbench',
-        subtitle='A molecule is an ensemble of shapes, and this model is built to be told so.',
-        credit='Model and weights: SyntheticGestalt ZAO, 222.7M parameters, used frozen.  The repository is a workbench for exploring it.',
-        stages=[('SMILES', 'standardise · desalt', '100 < MW < 1000 Da'),
-                ('10 conformers', 'ETKDGv3 + MMFF94', 'nvMolKit GPU · RDKit CPU'),
-                ('3D EGNN + 2D GIN', 'E(3)-equivariant, k = 16', '(B·K, 100, 256)'),
-                ('64-query pooling', 'substructure cross-attention', '64 × 64 distances'),
-                ('RBF Transformer', '3 layers, d = 1024', '(B, 10, 1024)'),
-                ('Boltzmann weights', 'MMFF94 energies, T = 1', 'Eq. 1'),
-                ('Ensemble Transformer', '6 layers, d = 2048', '(B, 2048)'),
-                ('SVM + LightGBM', 'Optuna · scaffold-grouped CV', 'QSAR · screening')],
-        rows=[(150, [('zao-boltzmann', 'BOLTZMANN CONFORMER WEIGHTS', 'Ten conformers per molecule, weighted by relative MMFF94 energy; low-energy conformers dominate.', 1.2),
-                     ('zao-cosine', 'EMBEDDING SIMILARITY', 'Cosine similarity between 2,048-d embeddings, drawn as the heatmap in the workbench.', 1)])],
-        stack=['PyTorch', 'CUDA / MPS', 'nvMolKit', 'RDKit', 'WSL2', 'FastAPI', 'Optuna', 'LightGBM'],
-        alt='zao-workbench: SMILES, ten conformers, 3D EGNN and 2D GIN, 64-query pooling, RBF Transformer, Boltzmann weights, ensemble Transformer, SVM and LightGBM. Equations: Boltzmann conformer weights and cosine similarity of embeddings.',
+        slug='ks', number='01', category='1927–1965   ·   THE FOUNDATIONS OF DENSITY FUNCTIONAL THEORY', meta='01 / 03  ·  Kohn–Sham theory',
+        title='What the orbitals leave out', url=ATLAS + '#ks',
+        subtitle='Imagine switching off the repulsion between electrons while keeping their ground-state density exactly the same.',
+        credit='Walter Kohn and Lu Jeu Sham, Self-Consistent Equations Including Exchange and Correlation Effects, Physical Review (1965).',
+        stages=[('Thomas–Fermi', 'Kinetic energy from density', '1927–28'),
+                ('Dirac', 'Local exchange', '1930'),
+                ('Hohenberg–Kohn', 'The density fixes the potential', '1964 · up to a constant'),
+                ('Kohn–Sham', 'Orbitals give the same density', '1965'),
+                ('Exchange and correlation', 'What remains after subtraction', 'the functional to approximate')],
+        rows=[(150, [('ks-orbitals', 'THE SAME DENSITY', 'Sum over occupied spin orbitals of the auxiliary system.', 1),
+                     ('ks-energy', 'THE UNIVERSAL FUNCTIONAL', 'Subtract the orbital kinetic energy and classical repulsion. The remainder includes a kinetic correction.', 1.22)])],
+        topics=['Electron density', 'Noninteracting orbitals', 'Hartree energy', 'Exchange and correlation'],
+        alt='Kohn and Sham (1965). Occupied auxiliary orbitals reproduce the ground-state density. Subtract their kinetic energy and the classical Hartree term from the universal functional to define the exchange–correlation energy.',
     ),
     dict(
-        slug='egmof', number='02', category='DIFFUSION   ·   INVERSE DESIGN OF MOFS', meta='Rust  ·  Python  ·  MIT',
-        title='EGMOF + egmof-rs', url=f'https://github.com/{USER}/EGMOF',
-        subtitle='Generation as a physical process run backwards: noise in, a material out, steered by the property one wants.',
-        credit='Method: Han, Kang et al., Nature Communications 2026 (Yeonghun1675/EGMOF).  The fork adds egmof-rs, the same inference in Rust.',
-        stages=[('Target property', 'e.g. hydrogen uptake', 'scalar condition c'),
-                ('Prop2Desc', '1D conditional DDPM', '1,000 reverse steps'),
-                ('183-d descriptor', '176 RAC + 7 Zeo++', 'Eq. 3'),
-                ('Desc2MOF', 'seq2seq Transformer', 'beam search, width 5'),
-                ('MOF2Desc', 'reverse validator', 'WMSE filter · Eq. 4'),
-                ('SELFIES linkers', 'RDKit + xTB conformers', 'known and novel'),
-                ('PORMAKE', 'topology assembly', '.cif crystal'),
-                ('ZAO screening', 'linkers into pipeline 01', '4D embeddings')],
-        rows=[(140, [('egmof-forward', 'FORWARD DIFFUSION', 'Descriptors are noised in closed form; the model learns to predict the noise.', 1),
-                     ('egmof-reverse', 'REVERSE STEP, CONDITIONED ON THE PROPERTY', 'Iterated from t = 1000 down to 1 with z drawn from a standard normal.', 1.22)]),
-              (226, [('egmof-rac', 'REVISED AUTOCORRELATIONS', 'Product and difference RACs over the crystal graph at bond depth d = 0 to 3.', 1.22),
-                     ('egmof-wmse', 'WEIGHTED MSE GUIDANCE', 'Weights are random-forest feature importances over the 183 descriptors.', 1)])],
-        stack=['PyTorch Lightning', 'ONNX Runtime', 'Rust', 'rayon', 'DirectML', 'SELFIES', 'xTB', 'PORMAKE'],
-        alt='EGMOF and egmof-rs: target property, Prop2Desc diffusion, 183-d descriptor, Desc2MOF Transformer, MOF2Desc validator, SELFIES linkers, PORMAKE assembly, ZAO screening. Equations: forward diffusion, reverse step, revised autocorrelations, weighted MSE.',
+        slug='pbe', number='02', category='1996–2008   ·   GENERALIZED GRADIENT APPROXIMATIONS', meta='02 / 03  ·  PBE and PBEsol',
+        title='When the density changes from point to point', url=ATLAS + '#pbe',
+        subtitle='Two points can have the same density. What if one lies in a nearly uniform region and the other at the edge of a molecule?',
+        credit='John P. Perdew, Kieron Burke and Matthias Ernzerhof (1996). John P. Perdew and colleagues revisited the gradient expansion for solids in 2008.',
+        stages=[('Local density', 'Start with a uniform gas', 'Dirac exchange'),
+                ('Density gradient', 'Measure spatial variation', 'magnitude'),
+                ('Reduced gradient', 'Use the local Fermi wave vector', 'dimensionless'),
+                ('Enhancement', 'Modify local exchange', 'PBE or PBEsol'),
+                ('Integration', 'Add all volume elements', 'exchange energy')],
+        rows=[(140, [('pbe-gradient', 'REDUCED GRADIENT', 'The local Fermi wave vector sets the length scale.', 1),
+                     ('pbe-energy', 'EXCHANGE ENERGY', 'For an unpolarized density, a factor of one recovers local exchange.', 1)]),
+              (226, [('pbe-factor', 'THE PBE ENHANCEMENT FACTOR', 'Both versions start at one and approach 1.804 as the gradient grows.', 1.22),
+                     ('pbe-curvature', 'NEAR A UNIFORM DENSITY', 'The smaller coefficient in PBEsol makes the curve bend more gently.', 1)])],
+        topics=['Uniform electron gas', 'Gradient expansion', 'Linear response', 'Solids and surfaces'],
+        alt='PBE (1996) and PBEsol (2008). The reduced gradient measures how rapidly the density varies. Both exchange factors start at one and approach 1.804, but PBEsol rises more slowly near zero.',
     ),
     dict(
-        slug='sno', number='03', category='HAMILTONIAN PDES   ·   SYMPLECTIC NEURAL OPERATORS', meta='Rust  ·  PyO3  ·  PyTorch',
-        title='sno-rs', url=f'https://github.com/{USER}/sno-rs',
-        subtitle='A network that cannot break the geometry of the equation it learns, whatever its weights.',
-        credit='Idea: Makara, Tanaka, Matsubara, Yaguchi, arXiv:2605.15881 (Yeangmakara/SNO).  The repository revisits its mathematics and moves the rollout into Rust.',
-        stages=[('Hamiltonian PDE', 'wave · Klein-Gordon', 'Schrödinger · Maxwell'),
-                ('Rust dataset engine', 'RK45 · RK4 · Verlet · Yoshida4', 'parallel across cores'),
-                ('SymplecticFNO1d', 'DST-I Dirichlet · FFT periodic', 'alternating shears · Eq. 1'),
-                ('Verification', 'self-adjoint and symplectic', 'to rounding error · Eq. 2'),
-                ('Spectral folding', 'L layers to K + 1 scalars', 'exact · Eq. 3'),
-                ('Rust rollout', 'thousands of autoregressive steps', 'one multiply per mode')],
-        rows=[(140, [('sno-shear', 'ONE SHEAR BLOCK', 'A self-adjoint FNO wraps a pointwise MLP, plus a linear self-adjoint branch; q and p alternate.', 1.22),
-                     ('sno-symplectic', 'SYMPLECTICITY, CHECKED BY AUTOGRAD', 'The exact Jacobian of the learned flow map preserves the canonical form.', 1)]),
-              (148, [('sno-folding', 'EXACT SPECTRAL FOLDING', 'Each linear mixing matrix commutes with the spectral transform, so the operator collapses to scalar eigenvalues, computed once.', 1)])],
-        stack=['Rust', 'PyO3', 'rayon', 'rustfft', 'maturin', 'PyTorch', 'NumPy'],
-        alt='sno-rs: Hamiltonian PDE, Rust dataset engine, SymplecticFNO1d, verification, spectral folding, Rust rollout. Equations: shear block update, symplecticity condition, exact spectral folding.',
+        slug='dm21', number='03', category='2021   ·   MACHINE LEARNING AND EXACT CONDITIONS', meta='03 / 03  ·  DM21',
+        title='Can a neural functional learn a straight line?', url=ATLAS + '#ml-dm21',
+        subtitle='Consider an ensemble with equal chances of finding a proton or a neutral hydrogen atom. Its mean energy is −0.25 hartree.',
+        credit='James Kirkpatrick and colleagues trained DM21 on molecular data and fractional charges and spins (Science, 2021). The equations below give exact targets.',
+        stages=[('Proton', 'No electrons', 'zero energy'),
+                ('Fractional charge', 'Vary the weight of neutral H', 'linear in occupation'),
+                ('Hydrogen', 'One electron', 'two degenerate spin states'),
+                ('Fractional spin', 'Redistribute the spin weights', 'constant energy'),
+                ('Neural functional', 'Test both conditions', 'compare with the plane')],
+        rows=[(140, [('h-linear', 'FRACTIONAL CHARGE', 'Here q is the average spin-up occupation, from zero to one.', 1.22),
+                     ('h-spin', 'FRACTIONAL SPIN', 'Mix the two spin states with weights 1 − t and t.', 1)]),
+              (148, [('h-plane', 'THE HYDROGEN FLAT PLANE', 'Exact total energy in hartree for a fixed proton. The two arguments are the spin-up and spin-down occupations.', 1)])],
+        topics=['Ensembles', 'Piecewise linearity', 'Spin degeneracy', 'Neural exchange and correlation'],
+        alt='DM21 (2021) used fractional charge and spin examples in training. For hydrogen with up to one electron, the exact total energy in hartree is minus half the sum of the two spin occupations. These are targets, not DM21 predictions.',
     ),
 ]
 
@@ -334,7 +329,7 @@ def pipeline_card(c, spec):
     p += text(spec['title'], x0 - 1, 100, 38, c['ink'])
     p += text(spec['subtitle'], x0, 131, 16.5, c['muted'], 'italic')
     p += text(spec['credit'], x0, 154, 10.5, c['muted'], 'sans', .15, opacity=.9)
-    # the pipeline, set as a rail of stages
+    # Each chapter follows the same horizontal sequence.
     stages, n = spec['stages'], len(spec['stages'])
     slot = (x1 - x0) / n
     p += f'<path d="M{x0} {rail}H{x1}" stroke="{c["line"]}" stroke-width="1.2"/>'
@@ -364,17 +359,17 @@ def pipeline_card(c, spec):
             p += text(note, x + cw / 2, y + rh - 16, fit(note, 11.5, cw - 40, 'italic'), c['muted'], 'italic', 0, 'middle', .95)
             x += cw + gap
         y += rh + 16
-    # colophon: the stack, then the way in
+    # Topic list and chapter link
     fy = h - 30
-    p += text('STACK', x0, fy + 3.5, 10, c['gold'], 'sans', 1.6)
-    x = x0 + measure('STACK', 10, 'sans', 1.6) + 18
-    for i, item in enumerate(spec['stack']):
+    p += text('TOPICS', x0, fy + 3.5, 10, c['gold'], 'sans', 1.6)
+    x = x0 + measure('TOPICS', 10, 'sans', 1.6) + 18
+    for i, item in enumerate(spec['topics']):
         if i:
             p += lozenge(round(x + 9, 1), fy, 1.8, c['gold'], .7)
             x += 18
         p += text(item, x, fy + 3.8, 11, c['green'], 'sans', .2)
         x += measure(item, 11, 'sans', .2)
-    cta = 'OPEN THE REPOSITORY'
+    cta = 'READ THE CHAPTER'
     cw = measure(cta, 10, 'sans', 1.6)
     p += leader(x + 20, x1 - 32 - cw - 14, fy, c['gold'])
     p += text(cta, x1 - 32 - cw, fy + 3.5, 10, c['gold'], 'sans', 1.6)
@@ -384,130 +379,128 @@ def pipeline_card(c, spec):
 
 # ---------------------------------------------------------------- foundations figure
 
-# What each model actually takes from the two mechanics. Every line is checked against the repository
-# named on its card (or, for MMFF94, against the force field's own literature).
-FOUNDATIONS = [
-    ('ZAO',
-     ('MMFF94, the force field behind every conformer', 'energy, was fitted to ab initio calculations.'),
-     ('Each conformer is relaxed on a classical energy', 'surface; that energy filters and weights it.')),
-    ('EGMOF',
-     ('New linkers are relaxed with GFN2-xTB; the', 'band-gap targets come from DFT (QMOF).'),
-     ('Hydrogen-uptake labels come from classical', 'grand-canonical Monte Carlo (RASPA).')),
-    ('SNO',
-     ('The Schrödinger equation is one of its PDEs:', 'Re ψ and Im ψ take the roles of q and p.'),
-     ('Hamilton’s equations and the symplectic form;', 'Verlet and Yoshida integrators make the data.')),
-]
+FOUNDATIONS_TITLE = 'One electron, three nuclear charges'
+FOUNDATIONS_ALT = (
+    'Hydrogen, helium ion and doubly ionized lithium each have one electron. '
+    'The radial probability peaks at 1/Z bohr. Exact exchange cancels the entire Hartree energy, 5Z/16 hartree. '
+    'Local spin-density exchange on the exact density leaves about 0.0445 Z hartree. '
+    'The lower curves accumulate Hartree energy and the magnitude of local exchange from the nucleus outwards.'
+)
+
+
+def atom_curves(z):
+    """Radial probability, cumulative Hartree and unsigned spin-polarized LSDA exchange, in atomic units."""
+    cx = .75 * (6 / math.pi) ** (1/3)
+    def shell(r):
+        u = z * r
+        rho = z**3 / math.pi * math.exp(-2*u)
+        radial = 4 * math.pi * r*r * rho
+        # Count each electron pair at its larger radius. Q is the charge enclosed by that shell.
+        q = 1 - (1 + 2*u + 2*u*u) * math.exp(-2*u)
+        return radial, radial * q / r if r else 0, cx * radial * rho**(1/3)
+
+    # Composite Simpson integration. Sample all three ions on the same radial axis.
+    dr = .005
+    hartree = exchange = 0.
+    a = shell(0)
+    yield a
+    for i in range(1, 601):
+        r = 2*i*dr
+        b, d = shell(r-dr), shell(r)
+        hartree += dr / 3 * (a[1] + 4*b[1] + d[1])
+        exchange += dr / 3 * (a[2] + 4*b[2] + d[2])
+        if i % 3 == 0:
+            yield d[0], hartree, exchange
+        a = d
 
 
 def foundations(c):
-    """Quantum mechanics above (Gaussian wave packets), classical mechanics below (the phase portrait of a
-    pendulum), the three models between. Both drawings are computed from their equations; the carrier wave
-    and three phase points move."""
+    """Three aligned 1s comparisons. Moving markers sample equal radii across all six plots."""
     w, h, x0, x1 = 1200, 668, 40, 1160
     pitch = (x1 - x0) / 3
     cols = [x0 + (i + .5) * pitch for i in range(3)]
     p = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
     p += f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
     p += lozenge(x0 + 4, 44, 3.4, c['gold'])
-    p += text('FOUNDATIONS   ·   QUANTUM AND CLASSICAL MECHANICS', x0 + 20, 47, 10, c['muted'], 'sans', 1.5)
-    p += text('what each model borrows', x1, 47, 11, c['green'], 'sans', .3, 'end')
-    p += text('Two mechanics underneath', x0 - 1, 100, 38, c['ink'])
-    p += text('What each of the three takes from quantum mechanics, and what it takes from classical mechanics.', x0, 131, 16.5, c['muted'], 'italic')
+    p += text('ONE-ELECTRON LIMIT   ·   SELF-INTERACTION', x0 + 20, 47, 10, c['muted'], 'sans', 1.5)
+    p += text('Exact 1s densities  ·  Atomic units', x1, 47, 11, c['green'], 'sans', .3, 'end')
+    p += text(FOUNDATIONS_TITLE, x0 - 1, 100, 38, c['ink'])
+    p += text('As the electron cloud contracts, the classical self-repulsion grows. Exact exchange cancels it at every nuclear charge.', x0, 131, 16.5, c['muted'], 'italic')
+    p += text('RADIAL PROBABILITY DENSITY', x0, 178, 10, c['gold'], 'sans', 1.8)
+    p += text('Radius from 0 to 6 bohr on every plot', x0, 197, 11.5, c['muted'], 'italic')
+    p += equation('atom-radial', x1, 181, c, 1.8, anchor='end')
 
-    # ---- quantum band: Re psi of three Gaussian wave packets, carrier moving under a fixed envelope
-    qy, amp, sigma = 252, 40, 60
-    p += text('QUANTUM MECHANICS', x0, 178, 10, c['gold'], 'sans', 1.8)
-    p += text('drawn:', x0, 197, 11.5, c['muted'], 'italic')
-    p += equation('qm-packet', x0 + 42, 193, c, 1.12, anchor='start', fill=c['muted'])
-    p += equation('qm-schrodinger', x1, 184, c, 1.75, anchor='end')
-    p += f'<path d="M{x0} {qy}H{x1}" stroke="{c["line"]}"/>'
-    frames = 8
-    for i, cx in enumerate(cols):
-        lam = (27, 20, 15)[i]                      # shorter wavelength, higher momentum, left to right
-        xs = [cx - 171 + 3 * n for n in range(115)]
-        env = [amp * math.exp(-(x - cx) ** 2 / (2 * sigma ** 2)) for x in xs]
-        for sign in (1, -1):
-            d = 'M' + 'L'.join(f'{x:.1f} {qy - sign * e:.1f}' for x, e in zip(xs, env))
-            p += f'<path d="{d}" fill="none" stroke="{c["gold"]}" stroke-width=".8" stroke-dasharray="2 3" opacity=".55"/>'
-        def wave(phase):
-            return 'M' + 'L'.join(f'{x:.1f} {qy - e * math.cos(2 * math.pi * (x - cx) / lam - phase):.1f}' for x, e in zip(xs, env))
-        values = ';'.join(wave(2 * math.pi * k / frames) for k in range(frames + 1))
-        p += (f'<path d="{wave(0)}" fill="none" stroke="{c["gold"]}" stroke-width="1.5" stroke-linejoin="round">'
-              f'<animate attributeName="d" dur="{2.6 + .5 * i:.1f}s" repeatCount="indefinite" values="{values}"/></path>')
+    def curve(cx, baseline, values, scale, color, shade=False):
+        points = [(cx-156+312*i/(len(values)-1), baseline-scale*v) for i, v in enumerate(values)]
+        d = 'M' + 'L'.join(f'{x:.2f} {y:.2f}' for x,y in points)
+        out = ''
+        if shade:
+            out += f'<path d="{d}V{baseline}H{cx-156:.2f}Z" fill="{color}" opacity=".09"/>'
+        out += f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.7" stroke-linejoin="round"/>'
+        # Linear interpolation in radius, then retrace the curve.
+        coords = points + points[-2::-1]
+        out += f'<circle cx="{points[25][0]:.2f}" cy="{points[25][1]:.2f}" r="3.4" fill="{color}">'
+        for k, name in enumerate(('cx', 'cy')):
+            seq = ';'.join(f'{pt[k]:.2f}' for pt in coords)
+            out += f'<animate attributeName="{name}" values="{seq}" dur="18s" begin="-1.125s" repeatCount="indefinite"/>'
+        return out + '</circle>'
 
-    # ---- the three models, with what flows down from above and up from below
     ny = 398
-    for i, (name, qm, cm) in enumerate(FOUNDATIONS):
-        cx = cols[i]
+    names = ['Hydrogen', 'Helium ion', 'Lithium ion']
+    for i, name in enumerate(names):
+        cx, z = cols[i], i+1
+        prob, hartree, exchange = zip(*atom_curves(z))
+        eh = 5*z/16
+        ex = .75 * (6/math.pi)**(1/3) * 27*z / (64*math.pi**(1/3))
+        for y in (288, 579):
+            p += f'<path d="M{cx-156:.2f} {y}h312" stroke="{c["line"]}"/>'
+            for j in range(7):
+                p += f'<path d="M{cx-156+52*j:.2f} {y}v4" stroke="{c["muted"]}" opacity=".7"/>'
+        p += curve(cx, 288, prob, 75/1.65, c['gold'], True)
+        p += curve(cx, 579, hartree, 88, c['gold'])
+        p += curve(cx, 579, exchange, 88, c['green'])
+        radius = ['1 bohr', '1/2 bohr', '1/3 bohr'][i]
+        lower = (f'Hartree energy   +{eh:.4f}    ·    LSDA exchange   −{ex:.4f}',
+              f'Residual   +{eh-ex:.4f} hartree')
         p += f'<path d="M{cx - 4} 304L{cx} 309L{cx + 4} 304" stroke="{c["gold"]}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-        for n, line in enumerate(qm):
-            p += text(line, cx, 331 + 17 * n, 12.5, c['ink'], 'sans', .1, 'middle', .88)
+        # Arial on macOS lacks U+207A. Position the ionic charges as separate raised text.
+        ion, charge = [('H', ''), ('He', '+'), ('Li', '2+')][i]
+        label = f'   ·   Z = {z}'
+        iw = measure(ion, 12.5, 'sans')
+        sw = measure(charge, 9, 'sans')
+        left = cx - (iw + sw + measure(label, 12.5, 'sans')) / 2
+        p += text(ion, left, 331, 12.5, c['ink'], 'sans')
+        p += text(charge, left+iw, 326, 9, c['ink'], 'sans')
+        p += text(label, left+iw+sw, 331, 12.5, c['ink'], 'sans')
+        p += text('Most probable radius   ·   ' + radius, cx, 348, 12.5, c['ink'], 'sans', .1, 'middle', .88)
         nw = measure(name, 25)
         p += text(name, cx, ny + 8, 25, c['ink'], 'serif', 0, 'middle')
         p += lozenge(round(cx - nw / 2 - 16, 1), ny, 3.2, c['gold']) + lozenge(round(cx + nw / 2 + 16, 1), ny, 3.2, c['gold'])
-        left = x0 if i == 0 else cols[i - 1] + measure(FOUNDATIONS[i - 1][0], 25) / 2 + 30
+        left = x0 if i == 0 else cols[i - 1] + measure(names[i - 1], 25) / 2 + 30
         p += f'<path d="M{left:.1f} {ny}H{cx - nw / 2 - 30:.1f}" stroke="{c["line"]}"/>'
         if i == 2:
             p += f'<path d="M{cx + nw / 2 + 30:.1f} {ny}H{x1}" stroke="{c["line"]}"/>'
-        for n, line in enumerate(cm):
+        for n, line in enumerate(lower):
             p += text(line, cx, 440 + 17 * n, 12.5, c['ink'], 'sans', .1, 'middle', .88)
         p += f'<path d="M{cx - 4} 477L{cx} 472L{cx + 4} 477" stroke="{c["green"]}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 
-    # ---- classical band: phase portrait of a pendulum, H = p^2/2 - cos q, one well under each model
-    cy, ps, qs = 540, 19, 2 * math.pi / pitch       # pixels per unit of p; radians of q per pixel
-    def mom(E, q):
-        return math.sqrt(max(0.0, 2 * (E + math.cos(q))))
-    xs = [x0 + 2.0 * n for n in range(int((x1 - x0) / 2) + 1)]
-    sep = [2 * abs(math.cos((x - cols[0]) * qs / 2)) * ps for x in xs]
-    lobe = 'M' + 'L'.join(f'{x:.1f} {cy - v:.1f}' for x, v in zip(xs, sep)) + 'L' + 'L'.join(f'{x:.1f} {cy + v:.1f}' for x, v in zip(reversed(xs), reversed(sep))) + 'Z'
-    p += f'<path d="{lobe}" fill="{c["green"]}" opacity=".07"/>'
-    for sign in (1, -1):                               # separatrix
-        d = 'M' + 'L'.join(f'{x:.1f} {cy - sign * v:.1f}' for x, v in zip(xs, sep))
-        p += f'<path d="{d}" fill="none" stroke="{c["green"]}" stroke-width="1.3" opacity=".95"/>'
-    rot = {}
-    for E, op in ((1.45, .6), (2.1, .45), (2.9, .32)):  # rotations: the pendulum goes over the top
-        for sign in (1, -1):
-            pts = [(x, cy - sign * mom(E, (x - cols[0]) * qs) * ps) for x in xs]
-            rot[(E, sign)] = pts
-            p += f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in pts)}" fill="none" stroke="{c["green"]}" stroke-width="1" opacity="{op}"/>'
-    orbit = {}
-    for cx in cols:                                    # librations: closed orbits around each well
-        for E, op in ((-.8, .9), (-.35, .8), (.2, .7), (.68, .6)):
-            qmax = math.acos(-E)
-            qv = [-qmax + 2 * qmax * n / 60 for n in range(61)]
-            top = [(cx + q / qs, cy - mom(E, q) * ps) for q in qv]
-            bottom = [(cx + q / qs, cy + mom(E, q) * ps) for q in reversed(qv)]
-            d = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in top + bottom) + 'Z'
-            orbit[(cx, E)] = d
-            p += f'<path d="{d}" fill="none" stroke="{c["green"]}" stroke-width="1" opacity="{op}"/>'
-        p += f'<circle cx="{cx:.1f}" cy="{cy}" r="1.8" fill="{c["green"]}"/>'
-    for i, cx in enumerate(cols):                      # one phase point per well, moving clockwise as q-dot = p requires
-        p += (f'<circle r="3.4" fill="{c["gold"]}"><animateMotion dur="{7 + 1.5 * i:.1f}s" begin="-{1.3 * i:.1f}s" repeatCount="indefinite" '
-              f'path="{orbit[(cx, .2)]}"/></circle>')
-    over = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in rot[(2.1, 1)])
-    back = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in reversed(rot[(2.1, -1)]))
-    p += f'<circle r="2.6" fill="{c["gold"]}" opacity=".85"><animateMotion dur="15s" repeatCount="indefinite" path="{over}"/></circle>'
-    p += f'<circle r="2.6" fill="{c["gold"]}" opacity=".85"><animateMotion dur="15s" begin="-6s" repeatCount="indefinite" path="{back}"/></circle>'
-    p += text('CLASSICAL MECHANICS', x0, 622, 10, c['gold'], 'sans', 1.8)
-    p += text('drawn:', x0, 641, 11.5, c['muted'], 'italic')
-    p += equation('cm-pendulum', x0 + 42, 637, c, 1.12, anchor='start', fill=c['muted'])
-    p += equation('cm-hamilton', x1, 628, c, 1.75, anchor='end')
+    p += text('CUMULATIVE ENERGY', x0, 617, 10, c['gold'], 'sans', 1.8)
+    for x, color, label in [(40, 'gold', 'Hartree'), (116, 'green', 'Magnitude of LSDA exchange')]:
+        p += f'<path d="M{x} 636h17" stroke="{c[color]}" stroke-width="1.8"/>'
+        p += text(label, x+24, 640, 11.5, c['muted'], 'italic')
+    p += equation('atom-exact', 720, 623, c, 1.65)
+    p += equation('atom-error', x1, 623, c, 1.65, anchor='end')
     return w, h, p
 
 
 # ---------------------------------------------------------------- write files
 
-FOUNDATIONS_ALT = ('Quantum mechanics above, drawn as three Gaussian wave packets with the Schrödinger equation; classical mechanics below, '
-                   'drawn as the phase portrait of a pendulum with Hamilton’s equations; the three models between. '
-                   + ' '.join(f'{name}: from quantum mechanics, {" ".join(qm)} From classical mechanics, {" ".join(cm)}' for name, qm, cm in FOUNDATIONS))
-
-
 for theme, c in PALETTES.items():
     w, h, p = header(c)
     (ASSETS / f'header-{theme}.svg').write_text(svg(w, h, 'Jiasheng Fu', p,
-        'Jiasheng Fu, set in a script hand. Statistical mechanics, differential equations, neural models. Three equations: Boltzmann conformer weights (ZAO), forward diffusion (EGMOF), and the symplectic flow-map condition (SNO).'))
+        HEADER_ALT))
     w, h, p = foundations(c)
-    (ASSETS / f'foundations-{theme}.svg').write_text(svg(w, h, 'Two mechanics underneath', p, FOUNDATIONS_ALT))
+    (ASSETS / f'foundations-{theme}.svg').write_text(svg(w, h, FOUNDATIONS_TITLE, p, FOUNDATIONS_ALT))
     for spec in PIPELINES:
         w, h, p = pipeline_card(c, spec)
         (ASSETS / f'pipeline-{spec["slug"]}-{theme}.svg').write_text(svg(w, h, spec['title'], p, spec['alt']))
@@ -517,7 +510,7 @@ def picture(slug, alt, width='100%'):
     return f'''<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/{slug}-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/{slug}-light.svg">
-  <img alt="{alt}" src="./assets/{slug}-light.svg" width="{width}">
+  <img alt="{html.escape(alt, quote=True)}" src="./assets/{slug}-light.svg" width="{width}">
 </picture>'''
 
 
@@ -531,38 +524,35 @@ FOCUS = _m.group(0) if _m else '<!-- focus:start -->\n<!-- focus:end -->'  # kep
 cards = '\n\n'.join(f'<p><a href="{s["url"]}">{picture("pipeline-" + s["slug"], s["alt"])}</a></p>' for s in PIPELINES)
 
 readme = f'''<!-- Static artwork is kept in this repository. Contribution artwork is refreshed every two hours by GitHub Actions. -->
-<p align="center">{picture('header', 'Jiasheng Fu. Curious about what statistical mechanics, differential equations and neural models can teach one another.')}</p>
+<p align="center"><a href="{ATLAS}">{picture('header', HEADER_ALT)}</a></p>
 
-## Three ideas I keep returning to
+## The history of the exchange–correlation functional
 
-<sub>Each card follows one model from input to output, with its equations at the centre. The models belong to their authors, who are named on each card.</sub>
+<sub>Explore the <a href="{ATLAS}">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Each card opens a chapter with equations and original papers. · <a href="{REPO}">GitHub ↗</a></sub>
 
 {cards}
 
-## Two mechanics underneath
+## Why does a single electron repel itself?
 
-<sub>Quantum mechanics above, classical mechanics below, the three models between. Each line names something the model really borrows.</sub>
+<sub>Hydrogen has no electron pair. Yet its density appears twice in the Hartree integral. The gap between the two plateaus in each lower plot shows how much self-interaction remains with exchange in the local spin-density approximation (LSDA).</sub>
 
-<p>{picture('foundations', FOUNDATIONS_ALT)}</p>
+<p><a href="{ATLAS}&amp;view=lab&amp;lab=atom&amp;p=1#hydrogen">{picture('foundations', FOUNDATIONS_ALT)}</a></p>
 
-## What could come next
+## Three experiments to try
 
-One current line of world-model research, from Yann LeCun and collaborators, rests on a single idea: predict the representation, not the pixels. [V-JEPA 2](https://arxiv.org/abs/2506.09985) learns from video and plans robot actions in that latent space. [LeJEPA](https://arxiv.org/abs/2511.08544) argues that the embeddings should follow an isotropic Gaussian, [LeWorldModel](https://arxiv.org/abs/2603.19312) trains such a model end to end from pixels with two loss terms, and a [later paper](https://arxiv.org/abs/2605.26379) gives conditions under which the representation provably recovers the latent variables of the world.
+What draws me to density functional theory is how much a simple example can tell us about an approximation. These are three places where a small change in the input makes the physics visible.
 
-Each of the three ideas above has a place in that picture, and some of the joining has already begun:
+- **[Turn up the nuclear charge]({ATLAS}&view=lab&lab=atom&p=1#hydrogen).** Go from hydrogen to He⁺. The most probable radius halves and the exchange error doubles. Both calculations use the exact 1s density, so the difference comes from the exchange approximation alone.
+- **[Flatten the density]({ATLAS}&view=lab&lab=enhance&p=1.5#pbe).** Move the reduced gradient to zero. PBE and PBEsol agree there. Move it slightly to the right and watch how the choice of a single coefficient changes the curvature.
+- **[Compare two hybrids]({ATLAS}&view=compare&pair=pbe0,hse#hse).** PBE0 and HSE06 both quote 25% exact exchange. Follow two electrons farther apart and the distinction becomes clear. HSE06 limits that fraction to the short-range part of the interaction.
 
-- **A predictor that keeps the symplectic form.** [LeHami](https://arxiv.org/abs/2610.15267) replaces the JEPA predictor with a Hamiltonian flow and a leapfrog step, tested on pendulums, a two-body system and a cart pole. SNO builds the same guarantee into an operator for PDEs. A latent world model for fields, with a structure-preserving operator as its predictor, is the combination I would most like to try.
-- **Molecules as an ensemble, predicted in latent space.** [Mol-JEPA](https://arxiv.org/abs/2608.22642) and [Atom-JEPA](https://arxiv.org/abs/2610.08400) bring latent prediction to molecules and crystals; their abstracts speak of structures, not of conformer ensembles or of motion. A model that predicts, in representation space, how a Boltzmann-weighted ensemble shifts is something I would like to see.
-- **Design as planning.** EGMOF diffuses toward a target property in descriptor space; a world model plans toward a goal in latent space. Both search an abstract space instead of atom positions, and I would like to know how far one can do the other's job.
-- **Gaussian latents on both sides.** A diffusion model ends in Gaussian noise, and LeJEPA asks for Gaussian embeddings. Whether that is coincidence or a shared reason is something I would like to understand.
-
-<sub>Papers as cited on arXiv in December 2026.</sub>
+<sub><a href="{ATLAS}&amp;view=library">Original papers</a> · <a href="{ATLAS}&amp;view=index">All topics</a> · <a href="{ATLAS}&amp;view=lab">Interactive labs</a> · <a href="{REPO}">exc-functional-history</a></sub>
 
 ## What I hope to see
 
-These ideas were developed apart, and I think they belong together. The forward process of a diffusion model is, in its continuous limit, a stochastic differential equation; its density follows a Fokker–Planck equation, and that is the same mathematics statistical mechanics uses for relaxation toward equilibrium. A map that preserves symplectic structure is what molecular dynamics has relied on for decades to stay stable over long runs.
+The two points on the PBE card have the same density but different surroundings. [Skala]({ATLAS}#ml-skala) takes this question further. In their [2025 preprint, revised in 2026](https://arxiv.org/abs/2506.14665), Luise and colleagues let a neural network learn which information from farther away matters for exchange and correlation.
 
-I expect models that draw on all of this at once to do things none of them does alone, in ways that are hard to predict from here. Molecules and materials are where I would most like to see it tried, and I would like to help find out what happens.
+I’d like to follow both the [energy and the electron density]({ATLAS}#ml-diff) as a hydrogen molecule comes apart. Can a learned functional recover the energy of two isolated atoms and put one electron on each, even when the calculation treats both spins equally?
 
 ## Ledger
 
@@ -590,4 +580,4 @@ I expect models that draw on all of this at once to do things none of them does 
 <p align="center"><sub><a href="https://github.com/{USER}?tab=repositories">All repositories ↗</a> &nbsp; · &nbsp; Contribution animation by <a href="https://github.com/Platane/snk">Platane/snk</a></sub></p>
 '''
 README_PATH.write_text(readme)
-print('Built the header, three pipeline cards and the profile README.')
+print('Built the header, three chapter cards, one-electron figure and profile README.')

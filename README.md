@@ -1,60 +1,57 @@
 <!-- Static artwork is kept in this repository. Contribution artwork is refreshed every two hours by GitHub Actions. -->
-<p align="center"><picture>
+<p align="center"><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img alt="Jiasheng Fu. Curious about what statistical mechanics, differential equations and neural models can teach one another." src="./assets/header-light.svg" width="100%">
-</picture></p>
-
-## Three ideas I keep returning to
-
-<sub>Each card follows one model from input to output, with its equations at the centre. The models belong to their authors, who are named on each card.</sub>
-
-<p><a href="https://github.com/FelixJiashengFu/zao-workbench"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-zao-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-zao-light.svg">
-  <img alt="zao-workbench: SMILES, ten conformers, 3D EGNN and 2D GIN, 64-query pooling, RBF Transformer, Boltzmann weights, ensemble Transformer, SVM and LightGBM. Equations: Boltzmann conformer weights and cosine similarity of embeddings." src="./assets/pipeline-zao-light.svg" width="100%">
+  <img alt="Jiasheng Fu. How much can we learn about interacting electrons from their density alone? A history of exchange and correlation in density functional theory, 1927–2026." src="./assets/header-light.svg" width="100%">
 </picture></a></p>
 
-<p><a href="https://github.com/FelixJiashengFu/EGMOF"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-egmof-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-egmof-light.svg">
-  <img alt="EGMOF and egmof-rs: target property, Prop2Desc diffusion, 183-d descriptor, Desc2MOF Transformer, MOF2Desc validator, SELFIES linkers, PORMAKE assembly, ZAO screening. Equations: forward diffusion, reverse step, revised autocorrelations, weighted MSE." src="./assets/pipeline-egmof-light.svg" width="100%">
+## The history of the exchange–correlation functional
+
+<sub>Explore the <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Each card opens a chapter with equations and original papers. · <a href="https://github.com/FelixJiashengFu/exc-functional-history">GitHub ↗</a></sub>
+
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en#ks"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-ks-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-ks-light.svg">
+  <img alt="Kohn and Sham (1965). Occupied auxiliary orbitals reproduce the ground-state density. Subtract their kinetic energy and the classical Hartree term from the universal functional to define the exchange–correlation energy." src="./assets/pipeline-ks-light.svg" width="100%">
 </picture></a></p>
 
-<p><a href="https://github.com/FelixJiashengFu/sno-rs"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-sno-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-sno-light.svg">
-  <img alt="sno-rs: Hamiltonian PDE, Rust dataset engine, SymplecticFNO1d, verification, spectral folding, Rust rollout. Equations: shear block update, symplecticity condition, exact spectral folding." src="./assets/pipeline-sno-light.svg" width="100%">
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en#pbe"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-pbe-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-pbe-light.svg">
+  <img alt="PBE (1996) and PBEsol (2008). The reduced gradient measures how rapidly the density varies. Both exchange factors start at one and approach 1.804, but PBEsol rises more slowly near zero." src="./assets/pipeline-pbe-light.svg" width="100%">
 </picture></a></p>
 
-## Two mechanics underneath
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en#ml-dm21"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dm21-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-dm21-light.svg">
+  <img alt="DM21 (2021) used fractional charge and spin examples in training. For hydrogen with up to one electron, the exact total energy in hartree is minus half the sum of the two spin occupations. These are targets, not DM21 predictions." src="./assets/pipeline-dm21-light.svg" width="100%">
+</picture></a></p>
 
-<sub>Quantum mechanics above, classical mechanics below, the three models between. Each line names something the model really borrows.</sub>
+## Why does a single electron repel itself?
 
-<p><picture>
+<sub>Hydrogen has no electron pair. Yet its density appears twice in the Hartree integral. The gap between the two plateaus in each lower plot shows how much self-interaction remains with exchange in the local spin-density approximation (LSDA).</sub>
+
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en&amp;view=lab&amp;lab=atom&amp;p=1#hydrogen"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/foundations-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/foundations-light.svg">
-  <img alt="Quantum mechanics above, drawn as three Gaussian wave packets with the Schrödinger equation; classical mechanics below, drawn as the phase portrait of a pendulum with Hamilton’s equations; the three models between. ZAO: from quantum mechanics, MMFF94, the force field behind every conformer energy, was fitted to ab initio calculations. From classical mechanics, Each conformer is relaxed on a classical energy surface; that energy filters and weights it. EGMOF: from quantum mechanics, New linkers are relaxed with GFN2-xTB; the band-gap targets come from DFT (QMOF). From classical mechanics, Hydrogen-uptake labels come from classical grand-canonical Monte Carlo (RASPA). SNO: from quantum mechanics, The Schrödinger equation is one of its PDEs: Re ψ and Im ψ take the roles of q and p. From classical mechanics, Hamilton’s equations and the symplectic form; Verlet and Yoshida integrators make the data." src="./assets/foundations-light.svg" width="100%">
-</picture></p>
+  <img alt="Hydrogen, helium ion and doubly ionized lithium each have one electron. The radial probability peaks at 1/Z bohr. Exact exchange cancels the entire Hartree energy, 5Z/16 hartree. Local spin-density exchange on the exact density leaves about 0.0445 Z hartree. The lower curves accumulate Hartree energy and the magnitude of local exchange from the nucleus outwards." src="./assets/foundations-light.svg" width="100%">
+</picture></a></p>
 
-## What could come next
+## Three experiments to try
 
-One current line of world-model research, from Yann LeCun and collaborators, rests on a single idea: predict the representation, not the pixels. [V-JEPA 2](https://arxiv.org/abs/2506.09985) learns from video and plans robot actions in that latent space. [LeJEPA](https://arxiv.org/abs/2511.08544) argues that the embeddings should follow an isotropic Gaussian, [LeWorldModel](https://arxiv.org/abs/2603.19312) trains such a model end to end from pixels with two loss terms, and a [later paper](https://arxiv.org/abs/2605.26379) gives conditions under which the representation provably recovers the latent variables of the world.
+What draws me to density functional theory is how much a simple example can tell us about an approximation. These are three places where a small change in the input makes the physics visible.
 
-Each of the three ideas above has a place in that picture, and some of the joining has already begun:
+- **[Turn up the nuclear charge](https://felixjiashengfu.github.io/exc-functional-history/?lang=en&view=lab&lab=atom&p=1#hydrogen).** Go from hydrogen to He⁺. The most probable radius halves and the exchange error doubles. Both calculations use the exact 1s density, so the difference comes from the exchange approximation alone.
+- **[Flatten the density](https://felixjiashengfu.github.io/exc-functional-history/?lang=en&view=lab&lab=enhance&p=1.5#pbe).** Move the reduced gradient to zero. PBE and PBEsol agree there. Move it slightly to the right and watch how the choice of a single coefficient changes the curvature.
+- **[Compare two hybrids](https://felixjiashengfu.github.io/exc-functional-history/?lang=en&view=compare&pair=pbe0,hse#hse).** PBE0 and HSE06 both quote 25% exact exchange. Follow two electrons farther apart and the distinction becomes clear. HSE06 limits that fraction to the short-range part of the interaction.
 
-- **A predictor that keeps the symplectic form.** [LeHami](https://arxiv.org/abs/2610.15267) replaces the JEPA predictor with a Hamiltonian flow and a leapfrog step, tested on pendulums, a two-body system and a cart pole. SNO builds the same guarantee into an operator for PDEs. A latent world model for fields, with a structure-preserving operator as its predictor, is the combination I would most like to try.
-- **Molecules as an ensemble, predicted in latent space.** [Mol-JEPA](https://arxiv.org/abs/2608.22642) and [Atom-JEPA](https://arxiv.org/abs/2610.08400) bring latent prediction to molecules and crystals; their abstracts speak of structures, not of conformer ensembles or of motion. A model that predicts, in representation space, how a Boltzmann-weighted ensemble shifts is something I would like to see.
-- **Design as planning.** EGMOF diffuses toward a target property in descriptor space; a world model plans toward a goal in latent space. Both search an abstract space instead of atom positions, and I would like to know how far one can do the other's job.
-- **Gaussian latents on both sides.** A diffusion model ends in Gaussian noise, and LeJEPA asks for Gaussian embeddings. Whether that is coincidence or a shared reason is something I would like to understand.
-
-<sub>Papers as cited on arXiv in December 2026.</sub>
+<sub><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en&amp;view=library">Original papers</a> · <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en&amp;view=index">All topics</a> · <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en&amp;view=lab">Interactive labs</a> · <a href="https://github.com/FelixJiashengFu/exc-functional-history">exc-functional-history</a></sub>
 
 ## What I hope to see
 
-These ideas were developed apart, and I think they belong together. The forward process of a diffusion model is, in its continuous limit, a stochastic differential equation; its density follows a Fokker–Planck equation, and that is the same mathematics statistical mechanics uses for relaxation toward equilibrium. A map that preserves symplectic structure is what molecular dynamics has relied on for decades to stay stable over long runs.
+The two points on the PBE card have the same density but different surroundings. [Skala](https://felixjiashengfu.github.io/exc-functional-history/?lang=en#ml-skala) takes this question further. In their [2025 preprint, revised in 2026](https://arxiv.org/abs/2506.14665), Luise and colleagues let a neural network learn which information from farther away matters for exchange and correlation.
 
-I expect models that draw on all of this at once to do things none of them does alone, in ways that are hard to predict from here. Molecules and materials are where I would most like to see it tried, and I would like to help find out what happens.
+I’d like to follow both the [energy and the electron density](https://felixjiashengfu.github.io/exc-functional-history/?lang=en#ml-diff) as a hydrogen molecule comes apart. Can a learned functional recover the energy of two isolated atoms and put one electron on each, even when the calculation treats both spins equally?
 
 ## Ledger
 

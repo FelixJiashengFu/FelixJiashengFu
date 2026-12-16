@@ -83,10 +83,10 @@ I’d like to follow both the [energy and the electron density](https://felixjia
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
   <img alt="open-phys-index: A searchable, bilingual atlas of 92k+ open-source physics tools across GitHub, CERN/LIGO GitLab, HepForge, ASCL, swMATH, PyPI/conda, Zenodo and more — synced weekly." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/zao-workbench"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="zao-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

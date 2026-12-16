@@ -69,27 +69,27 @@ I expect models that draw on all of this at once to do things none of them does 
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-1-light.svg" width="100%">
+  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/muse-harness"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-phys-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="muse-harness: Muse Harness" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="open-phys-index: A searchable, bilingual atlas of 92k+ open-source physics tools across GitHub, CERN/LIGO GitLab, HepForge, ASCL, swMATH, PyPI/conda, Zenodo and more — synced weekly." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/Vibe-Mathematics-DSH"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="Vibe-Mathematics-DSH: Vibe Mathematics for DeepSeek Harness 0.3 · V2–V5 and VMU multi-agent math presets · Independent MIT continuation of ChongCyrus/Vibe-Mathematics" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="particle-rust: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/pde-visualization"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="pde-visualization: Interactive PDE lab with 33 offline lessons, 12 chemistry models and linked diffusion experiments. Explore equations, compare simulations and verify numerical results." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

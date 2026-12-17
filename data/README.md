@@ -1,6 +1,6 @@
 # Stretching molecular hydrogen
 
-The [profile animation](https://github.com/FelixJiashengFu#what-happens-when-h₂-comes-apart) follows a sequence of 94 fixed-nuclei electronic structure calculations. Each frame uses one computed geometry. The playback speed has no physical meaning.
+The [profile animation](https://github.com/FelixJiashengFu#what-happens-when-h-comes-apart) follows a sequence of 94 fixed-nuclei electronic structure calculations. Each frame uses one computed geometry. The playback speed has no physical meaning.
 
 [Energy table](h2-energies.csv) · [Axial densities](h2-density.csv) · [Versions and atomic references](h2-run.json) · [Calculation script](../scripts/compute-h2.py) · [Timeline sources](milestones.md)
 

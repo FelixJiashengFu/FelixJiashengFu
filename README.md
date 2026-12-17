@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-math-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="open-math-index: A searchable, bilingual atlas of 100k+ open-source mathematics tools across GitHub, swMATH, Lean, Isabelle AFP, Rocq, GAP/Macaulay2, Netlib/TOMS, PyPI/CRAN, Zenodo and more — synced weekly." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/utsc-digital-twin"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="utsc-digital-twin: 3D digital twin of the University of Toronto Scarborough campus as of October 2026: NRCan lidar terrain, OpenStreetMap buildings, smooth zoom (English / )" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/zao-workbench"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="zao-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

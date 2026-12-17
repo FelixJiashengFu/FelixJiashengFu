@@ -1,8 +1,14 @@
 # Stretching molecular hydrogen
 
-The [profile animation](https://github.com/FelixJiashengFu#what-happens-when-h-comes-apart) follows a sequence of 94 fixed-nuclei electronic structure calculations. Each frame uses one computed geometry. The playback speed has no physical meaning.
+This animation from the [GitHub profile](https://github.com/FelixJiashengFu) follows a sequence of 94 fixed-nuclei electronic structure calculations. Each frame uses one computed geometry. The playback speed has no physical meaning.
 
 [Energy table](h2-energies.csv) · [Axial densities](h2-density.csv) · [Versions and atomic references](h2-run.json) · [Calculation script](../scripts/compute-h2.py) · [Timeline sources](milestones.md)
+
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/h2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../assets/h2-light.svg">
+  <img alt="Singlet H₂ scan with the FCI density on the bond axis. At 5 Å restricted PBE and PBE0 remain above the energy of two separated H atoms while FCI is within 0.006 millihartree of its atomic reference." src="../assets/h2-light.svg" width="100%">
+</picture></p>
 
 ## Reading the curves
 

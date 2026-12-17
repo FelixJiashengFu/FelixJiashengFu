@@ -96,15 +96,15 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-math-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="open-math-index: A searchable, bilingual atlas of 100k+ open-source mathematics tools across GitHub, swMATH, Lean, Isabelle AFP, Rocq, GAP/Macaulay2, Netlib/TOMS, PyPI/CRAN, Zenodo and more — synced weekly." src="./assets/focus-1-light.svg" width="100%">
+  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-math-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="open-math-index: A searchable, bilingual atlas of 100k+ open-source mathematics tools across GitHub, swMATH, Lean, Isabelle AFP, Rocq, GAP/Macaulay2, Netlib/TOMS, PyPI/CRAN, Zenodo and more — synced weekly." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>

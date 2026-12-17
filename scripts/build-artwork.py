@@ -1,4 +1,4 @@
-"""Builds the static artwork (script-lettered header, three pipeline cards) and README.md.
+"""Build the profile artwork and README.md from chapter notes and computed H2 data.
 
 Everything is typography: text and equations are converted to outline paths, so the SVGs
 do not depend on the visitor's fonts. The one-electron plots are computed in atomic units.
@@ -10,6 +10,7 @@ equations are cached in scripts/math/, so a plain rebuild does not need TeX.
 """
 from pathlib import Path
 import base64
+import csv
 import hashlib
 import html
 import math
@@ -125,6 +126,11 @@ $\displaystyle %s$
 
 # Atomic units throughout. References and conventions are in MAINTENANCE.md.
 EQUATIONS = {
+    'rung-rho': r'\rho(\mathbf r)',
+    'rung-grad': r'\nabla\rho(\mathbf r)',
+    'rung-tau': r'\tau=\tfrac12\!\sum_{i\in\mathrm{occ}} |\nabla\phi_i|^2',
+    'rung-exchange': r'E_x^{\rm Fock}[\{\phi_i\}_{\rm occ}]',
+    'rung-virtual': r'\{\phi_a,\,\varepsilon_a\}_{a\in\mathrm{virt}}',
     'ks-split': r'E_{xc}[\rho]=F[\rho]-T_s[\rho]-E_H[\rho]',
     'ks-orbitals': r'\rho(\mathbf r)=\sum_{i\in\mathrm{occ}}|\phi_i(\mathbf r)|^2',
     'ks-energy': r'F[\rho]=T_s[\rho]+E_H[\rho]+\acc{E_{xc}[\rho]}',
@@ -264,6 +270,7 @@ def header(c):
 
 ATLAS = 'https://felixjiashengfu.github.io/exc-functional-history/?lang=en'
 REPO = f'https://github.com/{USER}/exc-functional-history'
+PROFILE = f'https://github.com/{USER}/{USER}/blob/main'
 TAGLINE = 'How much can we learn about interacting electrons from their density alone?'
 HEADER_ALT = f'Jiasheng Fu. {TAGLINE} A history of exchange and correlation in density functional theory, 1927–2026.'
 
@@ -496,9 +503,272 @@ def foundations(c):
     return w, h, p
 
 
+# ---------------------------------------------------------------- history and Jacob’s ladder
+
+def plate(c, height, category, meta, title, subtitle):
+    """Shared double rule and masthead at the same scale as the chapter cards."""
+    p = f'<rect x=".5" y=".5" width="1199" height="{height - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>'
+    p += f'<rect x="7.5" y="7.5" width="1185" height="{height - 15}" rx="5" fill="none" stroke="{c["line"]}" stroke-width=".8" opacity=".75"/>'
+    p += lozenge(44, 44, 3.4, c['gold'])
+    p += text(category, 60, 47, 11, c['muted'], 'sans', 1.5)
+    p += text(meta, 1160, 47, 12, c['green'], 'sans', .3, 'end')
+    p += text(title, 39, 100, 38, c['ink'])
+    p += text(subtitle, 40, 132, 17, c['muted'], 'italic')
+    return p
+
+
+# Papers, dates and scope for each entry are listed in data/milestones.md.
+MILESTONES = [
+    ('1927', 'Thomas–Fermi', 'Kinetic energy from density'),
+    ('1930', 'Dirac', 'Local exchange'),
+    ('1964', 'Hohenberg–Kohn', 'The ground-state density'),
+    ('1965', 'Kohn–Sham', 'An auxiliary orbital system'),
+    ('1980', 'Ceperley & Alder', 'Monte Carlo for the electron gas'),
+    ('1988', 'B88 & LYP', 'Exchange and correlation models'),
+    ('1993–94', 'B3LYP', 'A three-parameter hybrid with LYP'),
+    ('1996', 'PBE', 'A GGA built from constraints'),
+    ('1999', 'PBE0', 'One quarter exact exchange'),
+    ('2001', 'Jacob’s ladder', 'Five levels of information'),
+    ('2006', 'B2PLYP', 'A perturbative correlation term'),
+    ('2006', 'HSE06', 'Screening the exchange interaction'),
+    ('2015', 'SCAN', 'A constrained meta-GGA'),
+    ('2020', 'r²SCAN', 'Regularization for numerical stability'),
+    ('2021', 'DM21', 'Learning from fractional electrons'),
+    ('2025–26', 'Skala', 'Learned nonlocality · preprint'),
+]
+TIMELINE_ALT = 'Selected milestones in density functional theory. ' + ' '.join(
+    f'{year} · {name}. {idea}.' for year, name, idea in MILESTONES)
+
+
+def timeline(c):
+    h = 724
+    p = plate(c, h, 'CHRONOLOGY   ·   1927–2026', '16 milestones  ·  read each row from left to right',
+              'From the electron gas to learned functionals',
+              'How did a theory of the density grow to include orbitals, exact exchange and neural networks?')
+    for i, (year, name, idea) in enumerate(MILESTONES):
+        row, col = divmod(i, 4)
+        y, x = 208 + row * 127, 180 + col * 280
+        if not col:
+            p += f'<path d="M40 {y}H1160" stroke="{c["line"]}" stroke-width="1.3"/>'
+        else:
+            p += chevron(x - 140, y, c['gold'], 4.5)
+        p += f'<circle cx="{x}" cy="{y}" r="10" fill="{c["bg"]}"/>'
+        p += lozenge(x, y, 4.8, c['gold'])
+        p += text(year, x, y - 18, 17, c['gold'], 'serif', .9, 'middle')
+        p += text(name, x, y + 34, 22, c['ink'], 'serif', 0, 'middle')
+        p += text(idea, x, y + 58, fit(idea, 14, 260, 'sans'), c['muted'], 'sans', 0, 'middle')
+    p += leader(40, 925, 692, c['gold'])
+    p += text('PAPERS AND DATES', 1125, 696, 11, c['gold'], 'sans', 1.6, 'end')
+    p += turn_arrow(1140, 692, c['gold'])
+    return 1200, h, p
+
+
+# The examples on each rung use these ingredients. Higher rungs need not use
+# all the ingredients below them (PBE0, for example, does not require tau).
+RUNGS = [
+    ('Local density', 'LDA · PW92 correlation', 'Density at a point', 'rung-rho'),
+    ('GGA', 'PBE  ·  PBEsol', 'How rapidly the density varies', 'rung-grad'),
+    ('Meta-GGA', 'SCAN  ·  r²SCAN', 'Orbital kinetic energy density', 'rung-tau'),
+    ('Hybrid', 'B3LYP  ·  PBE0  ·  HSE06', 'Exact exchange from occupied orbitals', 'rung-exchange'),
+    ('Double hybrid or RPA', 'B2PLYP  ·  RPA', 'Virtual orbitals in the correlation energy', 'rung-virtual'),
+]
+LADDER_ALT = 'Jacob’s ladder groups approximations by the information they use. ' + ' '.join(
+    f'{i}. {family}. {ingredient}. {examples}.' for i, (family, examples, ingredient, _) in enumerate(RUNGS, 1))
+
+
+def ladder(c):
+    h = 680
+    p = plate(c, h, 'CLASSIFICATION   ·   JACOB’S LADDER', 'John P. Perdew & Karla Schmidt  ·  2001',
+              'What information can a functional use?',
+              'Start with the density at a point. Each step opens up another way to describe the electrons around it.')
+    # A rising left edge, with the ingredient and formula aligned across all five rungs.
+    for i, (family, examples, ingredient, eq) in enumerate(RUNGS):
+        x, y = 40 + 38*i, 567 - 92*i
+        p += (f'<rect x="{x}" y="{y-40}" width="{1160-x}" height="80" rx="5" '
+              f'fill="{c["panel"]}" stroke="{c["line"]}"/>')
+        p += text(f'0{i+1}', x+27, y+6, 19, c['gold'])
+        p += text(family, x+83, y-3, 22, c['ink'])
+        p += text(examples, x+83, y+21, 14, c['green'], 'sans', .2)
+        p += f'<path d="M510 {y-22}v44M888 {y-22}v44" stroke="{c["line"]}"/>'
+        p += text(ingredient, 538, y+5, 16, c['ink'], 'sans')
+        p += equation(eq, 1024, y, c, 1.95, 240, 55)
+        if i:
+            p += f'<path d="M{x-13} {y+52}V{y}h8" stroke="{c["gold"]}" fill="none" opacity=".65"/>'
+            p += lozenge(x-13, y, 3.5, c['gold'])
+    p += lozenge(45, 643, 3.1, c['gold'])
+    p += text('A higher rung gives access to more information. Accuracy still depends on the system and the property.',
+              62, 648, 15, c['muted'], 'italic')
+    p += text('READ THE CHAPTER', 1125, 647, 11, c['gold'], 'sans', 1.6, 'end')
+    p += turn_arrow(1140, 643, c['gold'])
+    return 1200, h, p
+
+
+# ---------------------------------------------------------------- H2 scan
+
+H2_ALT = (
+    'Spin-restricted molecular hydrogen in cc-pVTZ at 94 geometries. Energy is measured from two '
+    'isolated, spin-polarized H atoms for each method. At 5 angstrom the differences in millihartree '
+    'are +81.124 for PBE, +116.343 for PBE0 and −0.006 for singlet full CI. The other panel shows '
+    'the full CI electron density on the bond axis, with the two protons marked. Open the figure for data.'
+)
+
+
+def h2_data():
+    """Read the committed scan. The artwork build itself needs no quantum chemistry packages."""
+    with (ROOT / 'data/h2-energies.csv').open() as f:
+        records = list(csv.DictReader(f))
+    with (ROOT / 'data/h2-density.csv').open() as f:
+        density = csv.reader(f)
+        header = next(density)
+        if header != ['R_angstrom'] + [f'z_{i/40:.3f}_angstrom' for i in range(129)]:
+            raise ValueError('Unexpected axial grid')
+        zrows = [list(map(float, row)) for row in density]
+    radii = [float(row['R_angstrom']) for row in records]
+    if radii != sorted([i/100 for i in range(40, 501, 5)] + [.74]) or radii != [row[0] for row in zrows]:
+        raise ValueError('Bond lengths do not match the scan')
+    if any(len(row) != 130 or not all(0 <= v <= .8 for v in row[1:]) for row in zrows):
+        raise ValueError('Missing or out-of-range density')
+    energies = {key: [1000 * float(row[f'{key}_relative_Eh']) for row in records]
+                for key in ('FCI', 'PBE', 'PBE0')}
+    if not all(-200 <= v <= 150 for series in energies.values() for v in series):
+        raise ValueError('Relative energy outside the plotting range')
+    return radii, energies, [row[1:] for row in zrows]
+
+
+def dissociation(c):
+    radii, energies, rho = h2_data()
+    h = 716
+    p = plate(c, h, 'MOLECULAR HYDROGEN   ·   SINGLET', 'PySCF  ·  cc-pVTZ  ·  94 geometries',
+              'As the H₂ bond stretches',
+              'As the two density peaks move apart, do the energies approach the value for two isolated hydrogen atoms?')
+    # Every frame uses a single row of both CSVs, with holds at the ends and near equilibrium.
+    forward = [i for i, r in enumerate(radii) for _ in range(13 if r == .74 else 1)]
+    order = forward + [forward[-1]] * 16 + forward[-2:0:-1] + [0] * 6
+    still = radii.index(2.50)
+    duration = len(order) * .095
+
+    def animate(attr, values):
+        seq = ';'.join(str(values[i]) for i in order)
+        transform = attr == 'transform'
+        tag = 'animateTransform type="translate"' if transform else 'animate'
+        return (f'<{tag} attributeName="{attr}" calcMode="discrete" values="{seq}" '
+                f'dur="{duration:.3f}s" repeatCount="indefinite"/>')
+
+    def series_path(points):
+        return 'M' + 'L'.join(f'{x:.2f},{y:.2f}' for x, y in points)
+
+    def guide(x1, x2, y, strong=False):
+        return (f'<path d="M{x1} {y:.2f}H{x2}" stroke="{c["muted" if strong else "line"]}" '
+                f'stroke-width="1" opacity="{.85 if strong else .72}"/>')
+
+    def tick(label, x, y, anchor='middle'):
+        return text(label, x, y, 13.5, c['muted'], 'sans', 0, anchor)
+
+    def signed(v):
+        return f'{v:+.3f}'.replace('-', '−')
+
+    # Display only the row of outlined numerals associated with the current geometry.
+    def readout(key, x, labels, color, moving):
+        if not moving:
+            return text(labels[still], x, 630, 23, color, 'serif', .25, 'middle')
+        clip = f'clip-{key}'
+        out = f'<clipPath id="{clip}"><rect x="{x-110}" y="601" width="220" height="38"/></clipPath>'
+        out += f'<g clip-path="url(#{clip})"><g transform="translate(0 {-still*42})">'
+        out += animate('transform', [f'0 {-i*42}' for i in range(len(radii))])
+        out += ''.join(text(s, x, 630+i*42, 23, color, 'serif', .25, 'middle') for i, s in enumerate(labels))
+        return out + '</g></g>'
+
+    # Two fixed axes. The left-hand zero is method-specific. Right: density at (0,0,z).
+    left, right, top, bottom = 97, 643, 226, 506
+    mid, half = 958, 192
+    def energy_x(r):
+        return left + (right-left)*(r-.4)/4.6
+
+    def energy_y(e):
+        return bottom - (e+200)*.8
+
+    colors = {'FCI': c['ink'], 'PBE': c['green'], 'PBE0': c['gold']}
+    dashes = {'FCI': 'none', 'PBE': '7 4', 'PBE0': '2 4'}
+    p += text('RELATIVE ENERGY   /   mEh', 40, 183, 12, c['muted'], 'sans', 1.6)
+    p += text('FCI DENSITY ON THE BOND AXIS   /   electrons per bohr³', 736, 183, 12, c['muted'], 'sans', .95)
+    p += f'<path d="M690 166V548" stroke="{c["line"]}"/>'
+    for x, key in zip([340, 433, 535], energies):
+        p += f'<path d="M{x} 178h32" stroke="{colors[key]}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="{dashes[key]}"/>'
+        p += text(key, x+43, 183, 14, colors[key], 'sans')
+    for e in range(-200, 151, 50):
+        y = energy_y(e)
+        p += guide(left, right, y, e == 0)
+        p += tick(str(e).replace('-', '−'), left-12, y+5, 'end')
+    for r in [.4, 1, 2, 3, 4, 5]:
+        p += tick(str(r), energy_x(r), bottom+22)
+    p += tick('Bond length R  (Å)', (left+right)/2, bottom+46)
+    for j in range(5):
+        y = bottom - j*70
+        p += guide(mid-half, mid+half, y, j == 0)
+        p += tick(f'{j/5:.1f}', mid-half-11, y+5, 'end')
+    for z in range(-3, 4):
+        p += tick(str(z).replace('-', '−'), mid+60*z, bottom+22)
+    p += tick('Position z from the midpoint  (Å)', mid, bottom+46)
+    p += f'<path d="M{mid} {top}V{bottom}" stroke="{c["line"]}" stroke-dasharray="3 5"/>'
+    xs = [f'{energy_x(r):.2f}' for r in radii]
+    for key, es in energies.items():
+        path = series_path((energy_x(r), energy_y(e)) for r,e in zip(radii, es))
+        p += (f'<path d="{path}" fill="none" stroke="{colors[key]}" stroke-width="2.6" '
+              f'stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{dashes[key]}"/>')
+
+    # One quantitative readout per column. Distinct stroke patterns also separate overlapping curves.
+    p += f'<rect x="40" y="575" width="1120" height="76" rx="5" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+    values = [('R', 'BOND LENGTH   /   Å', [f'{r:.2f}' for r in radii], c['ink'])]
+    values += [(k, f'{k}   /   mEh', [signed(e) for e in es], colors[k]) for k,es in energies.items()]
+    for i, (_, label, _, _) in enumerate(values):
+        if i:
+            p += f'<path d="M{40+i*280} 586v54" stroke="{c["line"]}"/>'
+        p += text(label, 180+i*280, 598, 11, c['muted'], 'sans', 1.5, 'middle')
+    p += lozenge(46, 679, 4, c['gold'])
+    p += text('Proton positions', 60, 684, 14, c['muted'], 'italic')
+    p += text('Each method uses its own zero at twice the isolated H energy.', 258, 684, 14, c['muted'], 'italic')
+    p += text('DATA AND METHODS', 1125, 684, 11, c['gold'], 'sans', 1.6, 'end')
+    p += turn_arrow(1140, 680, c['gold'])
+
+    # Reflection about the midpoint is checked numerically in compute-h2.py.
+    halves = ['M' + 'L'.join(f'{i*1.5:g},{bottom-350*v:.2f}' for i,v in enumerate(row)) for row in rho]
+    p += '<style>.still{display:none}@media (prefers-reduced-motion:reduce){.moving{display:none}.still{display:inline}}</style>'
+    for moving in (False, True):
+        def motion(attr, vals):
+            return animate(attr, vals) if moving else ''
+        kind = 'moving' if moving else 'still'
+        p += f'<g class="{kind}">'
+        p += (f'<g transform="translate({xs[still]} 0)">' + motion('transform', [x+' 0' for x in xs])
+              + f'<path d="M0 {top}V{bottom}" stroke="{c["muted"]}" stroke-dasharray="3 4"/>')
+        for key, es in energies.items():
+            ys = [f'{energy_y(e):.2f}' for e in es]
+            p += (f'<circle cy="{ys[still]}" r="4.8" fill="{colors[key]}" stroke="{c["bg"]}" stroke-width="1.4">'
+                  + motion('cy', ys) + '</circle>')
+        p += '</g>'
+        p += (f'<g transform="translate({mid} 0)"><path id="density-{kind}" d="{halves[still]}" '
+              f'stroke="{c["ink"]}" stroke-width="2.3" stroke-linejoin="round" fill="none">'
+              + motion('d', halves) + f'</path><use href="#density-{kind}" transform="scale(-1 1)"/></g>')
+        for sign in (-1, 1):
+            positions = [f'{mid + sign*30*r:.2f} 0' for r in radii]
+            p += f'<g transform="translate({positions[still]})">' + motion('transform', positions)
+            p += f'<path d="M0 {top}V{bottom}" stroke="{c["gold"]}" stroke-dasharray="2 5" opacity=".8"/>'
+            p += lozenge(0, bottom, 5.4, c['gold']) + '</g>'
+        for i, (key, _, labels, color) in enumerate(values):
+            p += readout(key, 180+i*280, labels, color, moving)
+        p += '</g>'
+    return 1200, h, p
+
+
 # ---------------------------------------------------------------- write files
 
 for theme, c in PALETTES.items():
+    for slug, draw, title, alt in [
+        ('timeline', timeline, 'A history of density functional theory', TIMELINE_ALT),
+        ('ladder', ladder, 'Jacob’s ladder', LADDER_ALT),
+        ('h2', dissociation, 'The dissociation of H₂', H2_ALT),
+    ]:
+        w, h, p = draw(c)
+        (ASSETS / f'{slug}-{theme}.svg').write_text(svg(w, h, title, p, alt))
     w, h, p = header(c)
     (ASSETS / f'header-{theme}.svg').write_text(svg(w, h, 'Jiasheng Fu', p,
         HEADER_ALT))
@@ -531,15 +801,33 @@ readme = f'''<!-- Static artwork is kept in this repository. Contribution artwor
 
 ## The history of the exchange–correlation functional
 
-<sub>Explore the <a href="{ATLAS}">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Each card opens a chapter with equations and original papers. · <a href="{REPO}">GitHub ↗</a></sub>
+<sub>Explore the <a href="{ATLAS}">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Open the timeline for the papers or choose one of the three chapters below. · <a href="{REPO}">GitHub ↗</a></sub>
+
+<p><a href="{PROFILE}/data/milestones.md">{picture('timeline', TIMELINE_ALT)}</a></p>
 
 {cards}
+
+## Jacob’s ladder
+
+<sub>Read from the bottom up. The five rungs group approximations by their ingredients. Machine learning can enter at several levels. · <a href="https://doi.org/10.1063/1.1390175">Perdew &amp; Schmidt (2001)</a></sub>
+
+<p><a href="{ATLAS}#ladder">{picture('ladder', LADDER_ALT)}</a></p>
 
 ## Why does a single electron repel itself?
 
 <sub>Hydrogen has no electron pair. Yet its density appears twice in the Hartree integral. The gap between the two plateaus in each lower plot shows how much self-interaction remains with exchange in the local spin-density approximation (LSDA).</sub>
 
 <p><a href="{ATLAS}&amp;view=lab&amp;lab=atom&amp;p=1#hydrogen">{picture('foundations', FOUNDATIONS_ALT)}</a></p>
+
+## What happens when H₂ comes apart?
+
+At each bond length, the left panel compares the energy of H₂ with two isolated hydrogen atoms. The right panel shows the electron density along the bond. Full configuration interaction (FCI) gives a reference within the cc-pVTZ basis used throughout.
+
+<p><a href="{PROFILE}/data/README.md">{picture('h2', H2_ALT)}</a></p>
+
+At 5 Å, the FCI curve is close to zero. The spin-restricted PBE and PBE0 curves remain above it. The [fractional-spin condition]({ATLAS}#frac) explains why this matters. A separated atom can have one electron on average and still have the wrong energy.
+
+<sub>94 calculated geometries · <a href="{PROFILE}/data/README.md">Methods and checks</a> · <a href="{PROFILE}/data/h2-energies.csv">Energies</a> · <a href="{PROFILE}/data/h2-density.csv">Density profiles</a> · <a href="{PROFILE}/scripts/compute-h2.py">Reproduce the scan</a></sub>
 
 ## Three experiments to try
 
@@ -583,4 +871,4 @@ I’d like to follow both the [energy and the electron density]({ATLAS}#ml-diff)
 <p align="center"><sub><a href="https://github.com/{USER}?tab=repositories">All repositories ↗</a> &nbsp; · &nbsp; Contribution animation by <a href="https://github.com/Platane/snk">Platane/snk</a></sub></p>
 '''
 README_PATH.write_text(readme)
-print('Built the header, three chapter cards, one-electron figure and profile README.')
+print('Built the header, timeline, three chapters, ladder, one-electron and H2 figures, and profile README.')

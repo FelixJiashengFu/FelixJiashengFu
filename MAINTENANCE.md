@@ -6,8 +6,11 @@
 
 - **横幅** `assets/header-*.svg` 保留 Snell Roundhand Bold 签名和三栏公式，点击进入 [E<sub>xc</sub> Atlas](https://felixjiashengfu.github.io/exc-functional-history/?lang=en)。三栏依次展示 Kohn–Sham 的能量分解、PBE 交换增强因子的小梯度展开和氢原子的分数电荷条件。
 - **横幅背景的颗粒**：`scripts/grain.png` 是从颗粒照片里裁出来的一条 1 位 PNG（1500 像素宽，阈值 90），以 base64 内嵌在横幅 SVG 里当蒙版用，深色版染成米白、浅色版染成墨绿，到公式一带渐隐。顶部小字和标语底下垫了一圈底色描边，避免被颗粒压住。要换图，替换这个文件后重新运行 `build-artwork.py`。
+- **发展时间轴** `assets/timeline-*.svg` 按行从左到右读。改动 `MILESTONES` 时同步更新 [各节点的论文及日期](data/milestones.md)。Skala 使用预印本版本日期。
+- **雅各布天梯** `assets/ladder-*.svg` 从下到上按泛函使用的信息分类。示例与公式分别见 `RUNGS` 和 `EQUATIONS`。层级不能直接用来比较不同体系上的精度。
 - **三张章节卡** `assets/pipeline-{ks,pbe,dm21}-*.svg` 分别链接到图谱的 `#ks`、`#pbe`、`#ml-dm21`。每张卡保留原来的标题、作者、横向步骤、公式和底部链接。
 - **单电子动画** `assets/foundations-*.svg` 对比 H、He⁺、Li²⁺。上图画径向概率密度，下图画从原点逐渐累加的 Hartree 能和局域自旋密度近似下交换能的绝对值。各图横轴都是 0 至 6 bohr，圆点同步标记同一半径。点击进入氢原子实验。
+- **氢分子解离动画** `assets/h2-*.svg` 从 [计算记录和 CSV](data/README.md) 读取 94 个固定核构型。能量、核位置与键轴密度逐帧同步。开启减少动态效果时显示 2.50 Å 的静态截面。日常重绘不用重新运行 PySCF。更改基组或方法时，请重算原子和分子、重新核查数值，并同步修改方法说明和图片替代文本。
 - **贡献统计** `assets/ledger-*.svg`、**最近推送的四个仓库** `assets/focus-*.svg`、**贡献贪吃蛇** `assets/snake-*.svg`：由工作流每两小时重画一次（每个偶数小时的 17 分，UTC）。公开仓库用标准 GitHub 托管运行器是免费且不限量的，每次运行约 12 秒；GitHub 的定时任务是尽力而为，实际开始时间可能晚很多。数据没有变化时不产生提交。刷新提交以 `github-actions[bot]` 的身份提交，不计入个人贡献数：如果用本人身份提交，每次刷新都会让贡献数加一，下一次刷新又因此重画，形成自我循环。
 - 深色和浅色各一套 SVG。文字和公式都已转为路径，不依赖访客电脑上的字体。
 
@@ -17,7 +20,7 @@
 
 ## 公式与数据出处
 
-所有数值采用原子单位。章节和实验可对照 [图谱源码](https://github.com/FelixJiashengFu/exc-functional-history) 中的 `content/en.js`、`content/shared.js` 与 `assets/models.js`。
+除 H₂ 扫描图标注的长度和能量单位外，公式采用原子单位。章节和实验可对照 [图谱源码](https://github.com/FelixJiashengFu/exc-functional-history) 中的 `content/en.js`、`content/shared.js` 与 `assets/models.js`。
 
 | 图卡 | 核对要点 | 文献 |
 | --- | --- | --- |
@@ -31,7 +34,7 @@
 
 ## 更新内容
 
-`scripts/build-artwork.py` 生成横幅、章节卡、单电子图和 README。修改 `PIPELINES`、`EQUATIONS` 或正文后，从仓库根目录运行 `python3 scripts/build-artwork.py`。
+`scripts/build-artwork.py` 生成横幅、时间轴、章节卡、天梯、单电子图、H₂ 动画和 README。修改 `PIPELINES`、`EQUATIONS` 或正文后，从仓库根目录运行 `python3 scripts/build-artwork.py`。
 
 - 需要 Python `fonttools` 和 macOS 自带的 Georgia、Georgia Italic、Arial、Snell Roundhand 字体（在别的电脑上，把这四个字体文件放进同一个文件夹，用环境变量 `FONT_DIR` 指过去）。
 - 公式由 LaTeX 排版后转成路径，结果缓存在 `scripts/math/`。只有新增或修改公式时才需要本机装有 `latex`、`dvisvgm` 和 newpx 字体（TeX Live 自带）；不改公式时直接用缓存。

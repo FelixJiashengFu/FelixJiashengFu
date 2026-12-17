@@ -7,7 +7,13 @@
 
 ## The history of the exchange–correlation functional
 
-<sub>Explore the <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Each card opens a chapter with equations and original papers. · <a href="https://github.com/FelixJiashengFu/exc-functional-history">GitHub ↗</a></sub>
+<sub>Explore the <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Open the timeline for the papers or choose one of the three chapters below. · <a href="https://github.com/FelixJiashengFu/exc-functional-history">GitHub ↗</a></sub>
+
+<p><a href="https://github.com/FelixJiashengFu/FelixJiashengFu/blob/main/data/milestones.md"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg">
+  <img alt="Selected milestones in density functional theory. 1927 · Thomas–Fermi. Kinetic energy from density. 1930 · Dirac. Local exchange. 1964 · Hohenberg–Kohn. The ground-state density. 1965 · Kohn–Sham. An auxiliary orbital system. 1980 · Ceperley &amp; Alder. Monte Carlo for the electron gas. 1988 · B88 &amp; LYP. Exchange and correlation models. 1993–94 · B3LYP. A three-parameter hybrid with LYP. 1996 · PBE. A GGA built from constraints. 1999 · PBE0. One quarter exact exchange. 2001 · Jacob’s ladder. Five levels of information. 2006 · B2PLYP. A perturbative correlation term. 2006 · HSE06. Screening the exchange interaction. 2015 · SCAN. A constrained meta-GGA. 2020 · r²SCAN. Regularization for numerical stability. 2021 · DM21. Learning from fractional electrons. 2025–26 · Skala. Learned nonlocality · preprint." src="./assets/timeline-light.svg" width="100%">
+</picture></a></p>
 
 <p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en#ks"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-ks-dark.svg">
@@ -27,6 +33,16 @@
   <img alt="DM21 (2021) used fractional charge and spin examples in training. For hydrogen with up to one electron, the exact total energy in hartree is minus half the sum of the two spin occupations. These are targets, not DM21 predictions." src="./assets/pipeline-dm21-light.svg" width="100%">
 </picture></a></p>
 
+## Jacob’s ladder
+
+<sub>Read from the bottom up. The five rungs group approximations by their ingredients. Machine learning can enter at several levels. · <a href="https://doi.org/10.1063/1.1390175">Perdew &amp; Schmidt (2001)</a></sub>
+
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en#ladder"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ladder-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/ladder-light.svg">
+  <img alt="Jacob’s ladder groups approximations by the information they use. 1. Local density. Density at a point. LDA · PW92 correlation. 2. GGA. How rapidly the density varies. PBE  ·  PBEsol. 3. Meta-GGA. Orbital kinetic energy density. SCAN  ·  r²SCAN. 4. Hybrid. Exact exchange from occupied orbitals. B3LYP  ·  PBE0  ·  HSE06. 5. Double hybrid or RPA. Virtual orbitals in the correlation energy. B2PLYP  ·  RPA." src="./assets/ladder-light.svg" width="100%">
+</picture></a></p>
+
 ## Why does a single electron repel itself?
 
 <sub>Hydrogen has no electron pair. Yet its density appears twice in the Hartree integral. The gap between the two plateaus in each lower plot shows how much self-interaction remains with exchange in the local spin-density approximation (LSDA).</sub>
@@ -36,6 +52,20 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/foundations-light.svg">
   <img alt="Hydrogen, helium ion and doubly ionized lithium each have one electron. The radial probability peaks at 1/Z bohr. Exact exchange cancels the entire Hartree energy, 5Z/16 hartree. Local spin-density exchange on the exact density leaves about 0.0445 Z hartree. The lower curves accumulate Hartree energy and the magnitude of local exchange from the nucleus outwards." src="./assets/foundations-light.svg" width="100%">
 </picture></a></p>
+
+## What happens when H₂ comes apart?
+
+At each bond length, the left panel compares the energy of H₂ with two isolated hydrogen atoms. The right panel shows the electron density along the bond. Full configuration interaction (FCI) gives a reference within the cc-pVTZ basis used throughout.
+
+<p><a href="https://github.com/FelixJiashengFu/FelixJiashengFu/blob/main/data/README.md"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/h2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/h2-light.svg">
+  <img alt="Spin-restricted molecular hydrogen in cc-pVTZ at 94 geometries. Energy is measured from two isolated, spin-polarized H atoms for each method. At 5 angstrom the differences in millihartree are +81.124 for PBE, +116.343 for PBE0 and −0.006 for singlet full CI. The other panel shows the full CI electron density on the bond axis, with the two protons marked. Open the figure for data." src="./assets/h2-light.svg" width="100%">
+</picture></a></p>
+
+At 5 Å, the FCI curve is close to zero. The spin-restricted PBE and PBE0 curves remain above it. The [fractional-spin condition](https://felixjiashengfu.github.io/exc-functional-history/?lang=en#frac) explains why this matters. A separated atom can have one electron on average and still have the wrong energy.
+
+<sub>94 calculated geometries · <a href="https://github.com/FelixJiashengFu/FelixJiashengFu/blob/main/data/README.md">Methods and checks</a> · <a href="https://github.com/FelixJiashengFu/FelixJiashengFu/blob/main/data/h2-energies.csv">Energies</a> · <a href="https://github.com/FelixJiashengFu/FelixJiashengFu/blob/main/data/h2-density.csv">Density profiles</a> · <a href="https://github.com/FelixJiashengFu/FelixJiashengFu/blob/main/scripts/compute-h2.py">Reproduce the scan</a></sub>
 
 ## Three experiments to try
 

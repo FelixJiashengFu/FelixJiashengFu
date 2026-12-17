@@ -1,0 +1,17 @@
+{
+  "python": "3.13.9",
+  "pyscf": "2.13.0",
+  "scipy": "1.16.3",
+  "numpy": "2.3.5",
+  "libxc": "7.0.0",
+  "basis": "cc-pvtz",
+  "grid_level": 4,
+  "bohr_in_angstrom": 0.52917721092,
+  "isolated_H_Eh": {
+    "PBE": -0.4996193477004565,
+    "PBE0": -0.5010384662002603,
+    "FCI": -0.49980981130184315
+  },
+  "max_product_energy_difference_Eh": 9.769962616701378e-14,
+  "max_product_1rdm_element_difference": 9.844956523185483e-08
+}

@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-bio-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="open-bio-index: A weekly-updated, multi-platform atlas of open-source biology, bioinformatics and computational biology software (bilingual ZH/EN)" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-ai-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="open-ai-index: OpenAIIndex: a weekly-updated, multi-platform atlas of open-source AI tools, models and datasets" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/pdf-atelier"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-ai-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="pdf-atelier: plugin: beautifully art-directed PDFs whose palette, type and cover art follow the document&#x27;s subject, with LaTeX, figures and charts built in." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="open-ai-index: OpenAIIndex: a weekly-updated, multi-platform atlas of open-source AI tools, models and datasets" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/zao-workbench"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/pdf-atelier"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="zao-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="pdf-atelier: plugin: beautifully art-directed PDFs whose palette, type and cover art follow the document&#x27;s subject, with LaTeX, figures and charts built in." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

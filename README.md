@@ -96,10 +96,10 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/zao-workbench"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-chem-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="zao-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="open-chem-index: OpenChemIndex · 30,000+ chemistry tools across 13 platforms, 14 domains (62 subfields) &amp; 27 channels — weekly auto-sync, Liquid Glass web atlas, sub-60ms bilingual ZH/EN search &amp; verified methodology" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
 <td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">

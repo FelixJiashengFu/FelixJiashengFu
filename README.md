@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/ec-workbench"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="ec-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/research-orchestra"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ec-workbench"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="research-orchestra: Research Orchestra · Reproducible experiments and scientific writing with PaperOrchestra Studio and Worker Orchestrator." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="ec-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/muse-harness"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="muse-harness: Muse Harness" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/LumaPier"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="particle-rust: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="LumaPier: A pixel-art seaside studio for your coding agents. Watch Codex, Claude Code, Antigravity, DeepSeek and more work side by side." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/LumaPier"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/muse-harness"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="LumaPier: A pixel-art seaside studio for your coding agents. Watch Codex, Claude Code, Antigravity, DeepSeek and more work side by side." src="./assets/focus-1-light.svg" width="100%">
+  <img alt="muse-harness: Muse Harness" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/pdf-atelier"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="MolAstria-Chemical-AI: Predict aqueous solubility from SMILES locally with uncertainty intervals and chemically similar references. Python, CLI and Chinese desktop UI." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="pdf-atelier: plugin: beautifully art-directed PDFs whose palette, type and cover art follow the document&#x27;s subject, with LaTeX, figures and charts built in." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/utsc-digital-twin"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="utsc-digital-twin: 3D digital twin of the University of Toronto Scarborough campus as of October 2026: NRCan lidar terrain, OpenStreetMap buildings, smooth zoom (English / )" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/ec-workbench"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="ec-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="particle-rust: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

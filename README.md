@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/muse-harness"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-phys-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="muse-harness: Muse Harness" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="open-phys-index: A searchable, bilingual atlas of 92k+ open-source physics tools across GitHub, CERN/LIGO GitLab, HepForge, ASCL, swMATH, PyPI/conda, Zenodo and more — synced weekly." src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/pdf-atelier"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-ai-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="pdf-atelier: plugin: beautifully art-directed PDFs whose palette, type and cover art follow the document&#x27;s subject, with LaTeX, figures and charts built in." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="open-ai-index: OpenAIIndex: a weekly-updated, multi-platform atlas of open-source AI tools, models and datasets" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/utsc-digital-twin"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-bio-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="utsc-digital-twin: 3D digital twin of the University of Toronto Scarborough campus as of October 2026: NRCan lidar terrain, OpenStreetMap buildings, smooth zoom (English / )" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="open-bio-index: A weekly-updated, multi-platform atlas of open-source biology, bioinformatics and computational biology software (bilingual ZH/EN)" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-histpol-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="particle-rust: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="open-histpol-index: A weekly-updated, multi-platform atlas of open-source history &amp; political science tools and open datasets (bilingual ZH/EN)" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

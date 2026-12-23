@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/sno-rs"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="sno-rs: Upgraded Symplectic Neural Operators (SNO) for Hamiltonian PDEs with Dirichlet DST-I, exact spectral folding, controlled ablations, and Rust (PyO3) acceleration" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-phys-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="particle-rust: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="open-phys-index: A searchable, bilingual atlas of 92k+ open-source physics tools across GitHub, CERN/LIGO GitLab, HepForge, ASCL, swMATH, PyPI/conda, Zenodo and more — synced weekly." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/capture-to-drive"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench for Windows and macOS. Draft history, prose checks, multi-agent generation, SyncTeX, 19 templates, Zotero/Overleaf sync and citation audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy, Muse and DeepSeek Harness (42 model-visible Python MCP tools, 23 shared skills)." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="capture-to-drive: Paste screenshots into your Google Drive sync folder on macOS and Windows." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/keybox"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ec-workbench"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="keybox: KeyBox - encrypted API key vault for Windows and macOS" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="ec-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

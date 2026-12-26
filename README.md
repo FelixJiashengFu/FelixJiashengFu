@@ -101,22 +101,22 @@ I’d like to follow both the [energy and the electron density](https://felixjia
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
   <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench for Windows and macOS. Draft history, prose checks, multi-agent generation, SyncTeX, 19 templates, Zotero/Overleaf sync and citation audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy, Muse and DeepSeek Harness (42 model-visible Python MCP tools, 23 shared skills)." src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/ollama-hud"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="ollama-hud: 🦀 Rust inference profiler for Ollama · Per-request speculative decoding telemetry · Matched ON/OFF benchmarks · TTFT, KV cache, GPU energy &amp; regression analysis Rust" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/physx-wasm-lab"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/pdf-atelier"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="physx-wasm-lab: Interactive 3D physics lab powered by NVIDIA PhysX 5.12.0 (WASM) and Three.js. 36 experiments across four scales, 12 measurement topics, TGS/PGS parameter sweeps, replay, 60 Hz telemetry, CSV/JSON export and a standalone offline edition. / English." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="pdf-atelier: plugin: beautifully art-directed PDFs whose palette, type and cover art follow the document&#x27;s subject, with LaTeX, figures and charts built in." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="MolAstria-Chemical-AI: Predict aqueous solubility from SMILES locally with uncertainty intervals and chemically similar references. Python, CLI and Chinese desktop UI." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

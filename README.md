@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-1-light.svg" width="100%">
+  <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench for Windows and macOS. Draft history, prose checks, multi-agent generation, SyncTeX, 19 templates, Zotero/Overleaf sync and citation audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy, Muse and DeepSeek Harness (42 model-visible Python MCP tools, 23 shared skills)." src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/LumaPier"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ollama-hud"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="LumaPier: A pixel-art seaside studio for your coding agents. Watch Codex, Claude Code, Antigravity, DeepSeek and more work side by side." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="ollama-hud: 🦀 Rust inference profiler for Ollama · Per-request speculative decoding telemetry · Matched ON/OFF benchmarks · TTFT, KV cache, GPU energy &amp; regression analysis Rust" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/physx-wasm-lab"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="physx-wasm-lab: Interactive 3D physics lab powered by NVIDIA PhysX 5.12.0 (WASM) and Three.js. 36 experiments across four scales, 12 measurement topics, TGS/PGS parameter sweeps, replay, 60 Hz telemetry, CSV/JSON export and a standalone offline edition. / English." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/breakline-pool"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="breakline-pool: Breakline · A browser-based eight-ball pool game with NVIDIA PhysX 5.12 WASM, AI opponents, local multiplayer, spin control and shot replay. / English." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

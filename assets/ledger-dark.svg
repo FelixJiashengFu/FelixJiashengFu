@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258" role="img" aria-labelledby="title desc">
 <title id="title">Jiasheng Fu: GitHub ledger</title>
-<desc id="desc">2917 contributions in the past year, 67 public repositories, joined 2024. Monthly contributions from 2025-12 to 2026-12. Refreshed 25 Dec 2026.</desc>
+<desc id="desc">2939 contributions in the past year, 69 public repositories, joined 2024. Monthly contributions from 2025-12 to 2026-12. Refreshed 25 Dec 2026.</desc>
 <rect x=".5" y=".5" width="1199" height="257" rx="10" fill="#18241f" stroke="#36473d"/>
 <text x="36" y="34" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="12" letter-spacing="2">A YEAR OF COMMITS</text>
-<text x="36" y="94" fill="#91b49b" font-family="Georgia, serif" font-size="47" >2,917</text>
+<text x="36" y="94" fill="#91b49b" font-family="Georgia, serif" font-size="47" >2,939</text>
 <text x="36" y="120" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="14" >contributions · past year</text>
-<text x="325" y="94" fill="#91b49b" font-family="Georgia, serif" font-size="47" >67</text>
+<text x="325" y="94" fill="#91b49b" font-family="Georgia, serif" font-size="47" >69</text>
 <text x="325" y="120" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="14" >public repositories</text>
 <text x="36" y="170" fill="#e9e6d8" font-family="Arial, sans-serif" font-size="15" >Member since 2024</text>
 <text x="36" y="206" fill="#a5b0a1" font-family="Georgia, serif" font-size="16" font-style="italic">Notes kept while learning.</text>
 <path d="M557 37V220" stroke="#36473d"/>
 <text x="598" y="37" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.4">CONTRIBUTIONS BY MONTH</text>
-<text x="1164" y="37" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="11" text-anchor="end">peak 2117</text>
+<text x="1164" y="37" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="11" text-anchor="end">peak 2139</text>
 <rect x="600.0" y="171.00" width="27.4" height="2.00" rx="2" fill="#91b49b"><title>2025-12: 0</title></rect>
 <text x="613.6923076923077" y="192" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Dec</text>
 <rect x="643.4" y="171.00" width="27.4" height="2.00" rx="2" fill="#91b49b"><title>2026-01: 0</title></rect>
@@ -34,14 +34,14 @@
 <text x="960.7923076923078" y="192" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Aug</text>
 <rect x="990.5" y="171.00" width="27.4" height="2.00" rx="2" fill="#91b49b"><title>2026-09: 0</title></rect>
 <text x="1004.1923076923077" y="192" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Sep</text>
-<rect x="1033.8" y="165.50" width="27.4" height="7.50" rx="2" fill="#91b49b"><title>2026-10: 147</title></rect>
-<text x="1047.4923076923076" y="156.50070854983468" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">147</text>
+<rect x="1033.8" y="165.58" width="27.4" height="7.42" rx="2" fill="#91b49b"><title>2026-10: 147</title></rect>
+<text x="1047.4923076923076" y="156.57784011220195" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">147</text>
 <text x="1047.4923076923076" y="192" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Oct</text>
-<rect x="1077.2" y="139.94" width="27.4" height="33.06" rx="2" fill="#91b49b"><title>2026-11: 648</title></rect>
-<text x="1090.8923076923077" y="130.9418989135569" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">648</text>
+<rect x="1077.2" y="140.28" width="27.4" height="32.72" rx="2" fill="#91b49b"><title>2026-11: 648</title></rect>
+<text x="1090.8923076923077" y="131.28190743338007" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">648</text>
 <text x="1090.8923076923077" y="192" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Nov</text>
-<rect x="1120.6" y="65.00" width="27.4" height="108.00" rx="2" fill="#c6a273"><title>2026-12: 2117</title></rect>
-<text x="1134.2923076923075" y="56.0" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">2117</text>
+<rect x="1120.6" y="65.00" width="27.4" height="108.00" rx="2" fill="#c6a273"><title>2026-12: 2139</title></rect>
+<text x="1134.2923076923075" y="56.0" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">2139</text>
 <text x="1134.2923076923075" y="192" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Dec</text>
-<text x="598" y="226" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="11" >2025-12-21 → 2026-12-25  ·  refreshed 25 Dec 2026</text>
+<text x="598" y="226" fill="#a5b0a1" font-family="Arial, sans-serif" font-size="11" >2025-12-21 → 2026-12-26  ·  refreshed 25 Dec 2026</text>
 </svg>

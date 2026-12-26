@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-phys-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ec-workbench"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="open-phys-index: A searchable, bilingual atlas of 92k+ open-source physics tools across GitHub, CERN/LIGO GitLab, HepForge, ASCL, swMATH, PyPI/conda, Zenodo and more — synced weekly." src="./assets/focus-1-light.svg" width="100%">
+  <img alt="ec-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/physx-wasm-lab"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="physx-wasm-lab: Interactive 3D physics lab powered by NVIDIA PhysX 5.12.0 (WASM) and Three.js. 12 experiments, TGS/PGS parameter sweeps, 60 Hz telemetry, body tracking, CSV/JSON export and a standalone offline edition. / English." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-math-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/uoft-digital-twin"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="open-math-index: A searchable, bilingual atlas of 100k+ open-source mathematics tools across GitHub, swMATH, Lean, Isabelle AFP, Rocq, GAP/Macaulay2, Netlib/TOMS, PyPI/CRAN, Zenodo and more — synced weekly." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="uoft-digital-twin: 3D digital twin of the University of Toronto St. George campus from OpenStreetMap: real sun and shadows, lane markings, crosswalks, streetcars, statues, simulated occupancy and energy (English / )" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-ai-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="open-ai-index: OpenAIIndex: a weekly-updated, multi-platform atlas of open-source AI tools, models and datasets" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

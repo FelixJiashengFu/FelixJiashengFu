@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench for Windows and macOS. Draft history, prose checks, multi-agent generation, SyncTeX, 19 templates, Zotero/Overleaf sync and citation audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy, Muse and DeepSeek Harness (42 model-visible Python MCP tools, 23 shared skills)." src="./assets/focus-1-light.svg" width="100%">
+  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-orchestra-studio"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="paper-orchestra-studio: Local scientific writing and LaTeX workbench for Windows and macOS. Draft history, prose checks, multi-agent generation, SyncTeX, 19 templates, Zotero/Overleaf sync and citation audits. Plugins for Claude Code, Antigravity, Codex, Qoder, WorkBuddy, Muse and DeepSeek Harness (42 model-visible Python MCP tools, 23 shared skills)." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/pdf-atelier"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="pdf-atelier: plugin: beautifully art-directed PDFs whose palette, type and cover art follow the document&#x27;s subject, with LaTeX, figures and charts built in." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="MolAstria-Chemical-AI: Predict aqueous solubility from SMILES locally with uncertainty intervals and chemically similar references. Python, CLI and Chinese desktop UI." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="MolAstria-Chemical-AI: Predict aqueous solubility from SMILES locally with uncertainty intervals and chemically similar references. Python, CLI and Chinese desktop UI." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

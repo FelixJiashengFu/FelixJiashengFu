@@ -96,15 +96,15 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>

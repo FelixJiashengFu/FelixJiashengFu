@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/uoft-digital-twin"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="uoft-digital-twin: 3D digital twin of the University of Toronto St. George campus from OpenStreetMap: real sun and shadows, lane markings, crosswalks, streetcars, statues, simulated occupancy and energy (English / )" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/nmr-walkthrough"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/keybox"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="nmr-walkthrough: Click-to-advance bilingual NMR walkthroughs: MCP server + Agent Skill, real sourced data only" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="keybox: KeyBox - encrypted API key vault for Windows and macOS" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/MolAstria-Chemical-AI"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/physx-wasm-lab"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="MolAstria-Chemical-AI: Predict aqueous solubility from SMILES locally with uncertainty intervals and chemically similar references. Python, CLI and Chinese desktop UI." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="physx-wasm-lab: Simulate galactic flybys with NVIDIA Warp and compare 33 physics engine configurations (17 in 3D, 16 in 2D). Explore 36 NVIDIA PhysX experiments and 12 measurement topics online or offline. WebAssembly + Three.js · / English." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/dwsim2idaes"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-math-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="dwsim2idaes: Convert DWSIM flowsheets (.dwxmz/.dwxml) into equation-oriented IDAES/Pyomo models · 15 unit operations, 7 property models, multi-package flowsheets, IPOPT optimization, sensitivity, batch validation and interactive operating maps" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="open-math-index: A searchable, bilingual atlas of 100k+ open-source mathematics tools across GitHub, swMATH, Lean, Isabelle AFP, Rocq, GAP/Macaulay2, Netlib/TOMS, PyPI/CRAN, Zenodo and more — synced weekly." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

@@ -96,22 +96,22 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/uoft-digital-twin"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/light-qwen-cloud"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="uoft-digital-twin: 3D digital twin of the University of Toronto St. George campus from OpenStreetMap: real sun and shadows, lane markings, crosswalks, streetcars, statues, simulated occupancy and energy (English / )" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="light-qwen-cloud: Interactive coding with local session history" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/keybox"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/breakline-pool"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="keybox: KeyBox - encrypted API key vault for Windows and macOS" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="breakline-pool: Breakline · Eight-ball pool in your browser and WebXR. Two-handed VR cue play, NVIDIA PhysX 5.12 WASM, AI opponents, local multiplayer, spin and slow-motion replay. / English." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/physx-wasm-lab"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/paper-explain"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="physx-wasm-lab: Simulate galactic flybys with NVIDIA Warp and compare 33 physics engine configurations (17 in 3D, 16 in 2D). Explore 36 NVIDIA PhysX experiments and 12 measurement topics online or offline. WebAssembly + Three.js · / English." src="./assets/focus-3-light.svg" width="100%">
+  <img alt="paper-explain: Interactive Paper Explainer Collection with WebGL2 Liquid Glass UI" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
 <td width="50%"><a href="https://github.com/FelixJiashengFu/open-math-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">

@@ -96,27 +96,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/exterior-tensor-ai"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/metal-industry-atlas"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="exterior-tensor-ai: Interactive visual guide to Exterior Calculus &amp; Tensor Bundles bridged with Modern AI (Natural Gradient, SE(3) Equivariance, DEC Hodge Decomposition, and AI Tutor)" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="metal-industry-atlas: Metal Industry Atlas" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/worker-orchestrator"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="worker-orchestrator: DeepSeek Harness CodexClaude CodeOpenCodeAntigravity DSH" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/exterior-tensor-ai"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="exterior-tensor-ai: Interactive visual guide to Exterior Calculus &amp; Tensor Bundles bridged with Modern AI (Natural Gradient, SE(3) Equivariance, DEC Hodge Decomposition, and AI Tutor)" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/figwright"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/worker-orchestrator"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="figwright: Figwright — open-source AI figure workshop for research: text or sketch to editable SVG/PPTX, flowcharts, data plots, bitmap vectorizer. Bring your own model." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="worker-orchestrator: DeepSeek Harness CodexClaude CodeOpenCodeAntigravity DSH" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

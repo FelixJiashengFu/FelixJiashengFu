@@ -109,27 +109,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/PostHub"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/light-qwen-cloud"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="PostHub: Local-first social publishing studio" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="light-qwen-cloud: Interactive coding with local session history" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-media-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/freefall-windows"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="open-media-index: OpenMediaIndex · | Bilingual open-source music, audio, film &amp; video atlas with multi-platform search, production guides and weekly updates." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="freefall-windows: Freefall for Windows — Voice + screen AI agent for Windows 10/11 with native Rust client, Guide screen overlay, Private mode, and desktop companion app (adapted from walidboulanouar/freefall)" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/muse-harness"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="muse-harness: Muse Harness" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-bio-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="open-bio-index: OpenBioIndex — a weekly-updated, searchable atlas of 87,468 open-source biology, bioinformatics, drug discovery &amp; computational chemistry tools across GitHub, bio.tools, BioContainers, Bioconductor, Zenodo, Hugging Face &amp; more. 15 domains, 12 platforms, bilingual search &amp; curated Chinese summaries." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

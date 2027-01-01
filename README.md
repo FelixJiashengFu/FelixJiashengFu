@@ -5,7 +5,18 @@
   <img alt="Jiasheng Fu. How much can we learn about interacting electrons from their density alone? A history of exchange and correlation in density functional theory, 1927–2026." src="./assets/header-light.svg" width="100%">
 </picture></a></p>
 
-<p align="center"><a href="https://github.com/FelixJiashengFu/FelixJiashengFu#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="234" height="36" alt="Star this profile repo · FelixJiashengFu"></a></p>
+<p align="center"><a href="https://felixjiashengfu.github.io/FelixJiashengFu/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg">
+  <img alt="Explore 75 projects. Search the directory by topic and star a project you like on GitHub." src="./assets/projects-light.svg" width="100%">
+</picture></a></p>
+
+<p align="center">
+  <a href="https://felixjiashengfu.github.io/FelixJiashengFu/?topic=chemistry">Chemistry &amp; materials</a> &nbsp;·&nbsp;
+  <a href="https://felixjiashengfu.github.io/FelixJiashengFu/?topic=tools">Developer tools</a> &nbsp;·&nbsp;
+  <a href="https://felixjiashengfu.github.io/FelixJiashengFu/?topic=science">Math &amp; science</a> &nbsp;·&nbsp;
+  <a href="https://felixjiashengfu.github.io/FelixJiashengFu/?topic=campus">Campus &amp; play</a>
+</p>
 
 ## The history of the exchange–correlation functional
 
@@ -134,6 +145,8 @@ I’d like to follow both the [energy and the electron density](https://felixjia
   <a href="https://github.com/FelixJiashengFu/open-chem-index">open-chem-index</a> ·
   <a href="https://molastria.com/">MolAstria</a>
 </p>
+
+<p align="center"><a href="https://github.com/FelixJiashengFu/FelixJiashengFu#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="234" height="36" alt="Star this profile repo · FelixJiashengFu"></a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">

@@ -759,10 +759,52 @@ def dissociation(c):
     return 1200, h, p
 
 
+# ---------------------------------------------------------------- public project directory
+
+DIRECTORY = f'https://{USER.lower()}.github.io/{USER}/'
+PROJECT_COUNT = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8').count('<article ')
+PROJECTS_TITLE = f'Explore {PROJECT_COUNT} projects'
+PROJECTS_ALT = f'{PROJECTS_TITLE}. Search the directory by topic and star a project you like on GitHub.'
+
+
+def projects_banner(c):
+    """A single clickable illustration. Keep topic links outside the SVG for GitHub."""
+    dark = c is PALETTES['dark']
+    bg, edge = ('#1f382f', '#476353') if dark else ('#244c3e', '#406858')
+    cream, gold, mint = '#fff9e9', '#f2c379', '#ccdfce'
+    parts = [
+        f'<rect width="1200" height="184" rx="12" fill="{bg}"/>',
+        f'<rect x="7" y="7" width="1186" height="170" rx="8" fill="none" stroke="{edge}" stroke-width="1.4"/>',
+        '<g transform="translate(123 92)">',
+    ]
+    for angle in (-35, 35, 90):
+        parts.append(f'<ellipse rx="73" ry="26" transform="rotate({angle})" stroke="{mint}" '
+                     f'stroke-opacity=".55" stroke-width="1.7" fill="none"/>')
+    for angle, phase in ((-35, 0), (35, 175), (90, 20)):
+        x = 73 * math.cos(math.radians(phase))
+        y = 26 * math.sin(math.radians(phase))
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{gold}" '
+                     f'stroke="{bg}" stroke-width="2" transform="rotate({angle})"/>')
+    parts.extend([
+        f'<path d="M0 -26 7.8 -8.9 26 -7.3 12 5 16 23 0 13.5 -16 23 -12 5 -26 -7.3 -7.8 -8.9Z" '
+        f'fill="{gold}" stroke="{bg}" stroke-width="4" stroke-linejoin="round"/>',
+        '</g>',
+        f'<path d="M233 36V148" stroke="{edge}" stroke-width="2"/>',
+        text(PROJECTS_TITLE, 277, 89, 56, cream),
+        text('Find a project you like and give it a star.', 278, 134, 28, mint, font='italic'),
+        f'<rect x="880" y="52" width="266" height="80" rx="40" fill="{cream}"/>',
+        text('Browse all', 918, 103, 31, bg, font='sans'),
+        f'<path d="M1075 104l24 -24m-22 0h22v22" fill="none" stroke="{bg}" '
+        'stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    ])
+    return 1200, 184, ''.join(parts)
+
+
 # ---------------------------------------------------------------- write files
 
 for theme, c in PALETTES.items():
     for slug, draw, title, alt in [
+        ('projects', projects_banner, PROJECTS_TITLE, PROJECTS_ALT),
         ('timeline', timeline, 'A history of density functional theory', TIMELINE_ALT),
         ('ladder', ladder, 'Jacob’s ladder', LADDER_ALT),
         ('h2', dissociation, 'The dissociation of H₂', H2_ALT),
@@ -798,6 +840,15 @@ cards = '\n\n'.join(f'<p><a href="{s["url"]}">{picture("pipeline-" + s["slug"], 
 
 readme = f'''<!-- Static artwork is kept in this repository. Contribution artwork is refreshed every two hours by GitHub Actions. -->
 <p align="center"><a href="{ATLAS}">{picture('header', HEADER_ALT)}</a></p>
+
+<p align="center"><a href="{DIRECTORY}">{picture('projects', PROJECTS_ALT)}</a></p>
+
+<p align="center">
+  <a href="{DIRECTORY}?topic=chemistry">Chemistry &amp; materials</a> &nbsp;·&nbsp;
+  <a href="{DIRECTORY}?topic=tools">Developer tools</a> &nbsp;·&nbsp;
+  <a href="{DIRECTORY}?topic=science">Math &amp; science</a> &nbsp;·&nbsp;
+  <a href="{DIRECTORY}?topic=campus">Campus &amp; play</a>
+</p>
 
 ## The history of the exchange–correlation functional
 
@@ -865,6 +916,8 @@ I’d like to follow both the [energy and the electron density]({ATLAS}#ml-diff)
   <a href="https://github.com/{USER}/open-chem-index">open-chem-index</a> ·
   <a href="https://molastria.com/">MolAstria</a>
 </p>
+
+<p align="center"><a href="https://github.com/{USER}/{USER}#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="234" height="36" alt="Star this profile repo · {USER}"></a></p>
 
 {picture('snake', 'Animated snake moving through the cells of a year of GitHub contributions.')}
 

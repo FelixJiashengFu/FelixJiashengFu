@@ -5,6 +5,7 @@
 ## 页面组成
 
 - **横幅** `assets/header-*.svg` 保留 Snell Roundhand Bold 签名和三栏公式，点击进入 [E<sub>xc</sub> Atlas](https://felixjiashengfu.github.io/exc-functional-history/?lang=en)。三栏依次展示 Kohn–Sham 的能量分解、PBE 交换增强因子的小梯度展开和氢原子的分数电荷条件。
+- **项目目录** [Explore projects](https://felixjiashengfu.github.io/FelixJiashengFu/) 由 GitHub Pages 发布 main 分支的 `/docs`。首页横幅下方的 `assets/projects-*.svg` 链接到目录，四个分类链接通过 `?topic=` 预选项目。
 - **横幅背景的颗粒**：`scripts/grain.png` 是从颗粒照片里裁出来的一条 1 位 PNG（1500 像素宽，阈值 90），以 base64 内嵌在横幅 SVG 里当蒙版用，深色版染成米白、浅色版染成墨绿，到公式一带渐隐。顶部小字和标语底下垫了一圈底色描边，避免被颗粒压住。要换图，替换这个文件后重新运行 `build-artwork.py`。
 - **发展时间轴** `assets/timeline-*.svg` 按行从左到右读。改动 `MILESTONES` 时同步更新 [各节点的论文及日期](data/milestones.md)。Skala 使用预印本版本日期。
 - **雅各布天梯** `assets/ladder-*.svg` 从下到上按泛函使用的信息分类。示例与公式分别见 `RUNGS` 和 `EQUATIONS`。层级不能直接用来比较不同体系上的精度。
@@ -45,6 +46,12 @@
 修改贪吃蛇颜色：编辑 `.github/workflows/refresh-profile.yml` 的 `color_snake` 和五个 `color_dots` 值。
 
 工作流只使用 GitHub 自动提供的 `GITHUB_TOKEN`，无需添加个人密钥。它需要该仓库的 `contents: write` 权限来保存 `assets/` 中的新 SVG；没有发布包、修改其他仓库或发送消息的步骤。如果更新失败，在仓库的 Actions 页查看 `Refresh profile artwork` 的日志；现有图片仍会保留，修复后可用 Run workflow 重新生成。
+
+## 维护项目目录
+
+- `docs/index.html` 中每个 `article` 对应一个公开项目。保留中英文简介、GitHub 仓库链接和分类，按需填写网站地址。Fork 应指向本账号下的副本并保留 Fork 标识。
+- 分类、语言切换和本地搜索在 `docs/directory.js` 中实现。搜索词只在浏览器内使用。只发布清单中的项目，定时刷新不会自动加入新仓库。
+- 更改项目数量后，更新目录里的静态数字并运行 `scripts/build-artwork.py`。脚本按 `docs/index.html` 的项目数绘制入口并更新图片替代文字。发布前检查两种语言、分类直达链接和移动端布局。
 
 ## 来源
 

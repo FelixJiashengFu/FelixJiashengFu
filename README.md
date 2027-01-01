@@ -114,22 +114,22 @@ I’d like to follow both the [energy and the electron density](https://felixjia
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
   <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-bio-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-2-light.svg" width="100%">
+  <img alt="open-bio-index: OpenBioIndex — a weekly-updated, searchable atlas of 87,468 open-source biology, bioinformatics, drug discovery &amp; computational chemistry tools across GitHub, bio.tools, BioContainers, Bioconductor, Zenodo, Hugging Face &amp; more. 15 domains, 12 platforms, bilingual search &amp; curated Chinese summaries." src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/open-histpol-index"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="open-histpol-index: A weekly-updated, multi-platform atlas of open-source history &amp; political science tools and open datasets (bilingual ZH/EN)" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/freefall-windows"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-ai-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="freefall-windows: Freefall for Windows — Voice + screen AI agent for Windows 10/11 with native Rust client, Guide screen overlay, Private mode, and desktop companion app (adapted from walidboulanouar/freefall)" src="./assets/focus-4-light.svg" width="100%">
+  <img alt="open-ai-index: OpenAIIndex: a weekly-updated, multi-platform atlas of open-source AI tools, models and datasets" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->

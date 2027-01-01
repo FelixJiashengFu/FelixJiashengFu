@@ -769,42 +769,62 @@ PROJECTS_ALT = project_banner.alt_text(PROJECT_COUNT)
 
 
 def projects_template():
-    """Store the word and digit outlines once so scheduled updates need no fonts."""
-    bg, edge = project_banner.THEMES['light']
-    cream, gold, mint = '#fff9e9', '#f2c379', '#ccdfce'
+    """The header plate struck in gold: same double rule, grain and lettering, with the green kept for the ink.
+    Word and digit outlines are stored once so scheduled updates need no fonts."""
+    w, h = 1200, 236
+    kicker_y, title_y, mid_y = 50, 140, 133
+    high, mid, low, edge, ink, muted, leaf, dust = project_banner.THEMES['light']
+    data = base64.b64encode(GRAIN.read_bytes()).decode()
     parts = [
-        f'<rect width="1200" height="184" rx="12" fill="{bg}"/>',
-        f'<rect x="7" y="7" width="1186" height="170" rx="8" fill="none" stroke="{edge}" stroke-width="1.4"/>',
-        '<g transform="translate(123 92)">',
+        f'<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{mid}"/>'
+        f'<stop offset=".36" stop-color="{high}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
+        f'<radialGradient id="fade"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+        f'<mask id="grain" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
+        f'<image href="data:image/png;base64,{data}" x="40" y="-134" width="1120" height="522"/></mask>'
+        f'<mask id="fademask" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
+        f'<ellipse cx="600" cy="{mid_y}" rx="590" ry="165" fill="url(#fade)"/></mask></defs>',
+        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="url(#gold)" stroke="{edge}"/>',
+        f'<g mask="url(#fademask)"><rect x="8" y="8" width="{w - 16}" height="{h - 16}" rx="5" fill="{dust}" opacity=".62" mask="url(#grain)"/></g>',
+        f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" rx="5" fill="none" stroke="{ink}" stroke-width=".8" opacity=".42"/>',
     ]
+    kicker = 'PROJECT DIRECTORY   ·   CHEMISTRY   ·   TOOLS   ·   SCIENCE   ·   CAMPUS'
+    kw = measure(kicker, 11, 'sans', 2.4)
+    parts.append(text(kicker, 600, kicker_y + 4, 11, muted, 'sans', 2.4, 'middle'))
+    parts.append(f'<path d="M150 {kicker_y}H{600 - kw / 2 - 26:.1f}M{600 + kw / 2 + 26:.1f} {kicker_y}H1050" stroke="{ink}" opacity=".34"/>')
+    parts.extend(lozenge(600 + side * (kw / 2 + 16), kicker_y, 2.6, ink) for side in (-1, 1))
+
+    # Three orbitals around a star, in the hairline weight of the plate.
+    parts.append(f'<g transform="translate(186 {mid_y + 5})">')
     for angle in (-35, 35, 90):
-        parts.append(f'<ellipse rx="73" ry="26" transform="rotate({angle})" stroke="{mint}" '
-                     f'stroke-opacity=".55" stroke-width="1.7" fill="none"/>')
+        parts.append(f'<ellipse rx="58" ry="20" transform="rotate({angle})" stroke="{ink}" stroke-opacity=".62" stroke-width="1.1" fill="none"/>')
     for angle, phase in ((-35, 0), (35, 175), (90, 20)):
-        x = 73 * math.cos(math.radians(phase))
-        y = 26 * math.sin(math.radians(phase))
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{gold}" '
-                     f'stroke="{bg}" stroke-width="2" transform="rotate({angle})"/>')
+        x, y = 58 * math.cos(math.radians(phase)), 20 * math.sin(math.radians(phase))
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{ink}" transform="rotate({angle})"/>')
+    parts.append(f'<path d="M0 -14.5 4.3 -5 14.5 -4 6.7 2.8 9 12.8 0 7.5 -9 12.8 -6.7 2.8 -14.5 -4 -4.3 -5Z" fill="{ink}"/></g>')
+
     words = [('explore', 'Explore '), ('project', ' project'), ('plural', 's')]
     words.extend((f'digit-{d}', str(d)) for d in range(10))
     pieces = ''.join(
-        f'<g id="{key}" data-width="{measure(word, 56):.4f}">{text(word, 0, 0, 56, cream)}</g>'
+        f'<g id="{key}" data-width="{measure(word, 60):.4f}">{text(word, 0, 0, 60, ink)}</g>'
         for key, word in words
     )
     parts.extend([
-        f'<path d="M0 -26 7.8 -8.9 26 -7.3 12 5 16 23 0 13.5 -16 23 -12 5 -26 -7.3 -7.8 -8.9Z" '
-        f'fill="{gold}" stroke="{bg}" stroke-width="4" stroke-linejoin="round"/>',
-        '</g>',
-        f'<path d="M233 36V148" stroke="{edge}" stroke-width="2"/>',
         f'<defs>{pieces}</defs>',
-        '<g id="project-heading" transform="translate(277 89)" data-max-width="568"/>',
-        text('Find a project you like and give it a star.', 278, 134, 28, mint, font='italic'),
-        f'<rect x="880" y="52" width="266" height="80" rx="40" fill="{cream}"/>',
-        text('Browse all', 918, 103, 31, bg, font='sans'),
-        f'<path d="M1075 104l24 -24m-22 0h22v22" fill="none" stroke="{bg}" '
-        'stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<g id="project-heading" transform="translate(600 {title_y})" data-max-width="600"/>',
+        text('Find a project you like and give it a star.', 600, 184, 23, muted, 'italic', 0, 'middle'),
     ])
-    return svg(1200, 184, 'Project directory', ''.join(parts))
+
+    label = 'BROWSE ALL'
+    lw = measure(label, 14, 'sans', 2.2)
+    bw, bh, cx, cy = 212, 52, 1014, mid_y + 5
+    x0 = cx - (lw + 16 + 19) / 2
+    parts.extend([
+        f'<rect x="{cx - bw / 2}" y="{cy - bh / 2}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="{ink}"/>',
+        f'<rect x="{cx - bw / 2 + 4}" y="{cy - bh / 2 + 4}" width="{bw - 8}" height="{bh - 8}" rx="{bh / 2 - 4}" fill="none" stroke="{leaf}" stroke-width=".8" opacity=".6"/>',
+        text(label, x0, cy + 5, 14, leaf, 'sans', 2.2),
+        turn_arrow(round(x0 + lw + 16, 1), cy, leaf),
+    ])
+    return svg(w, h, 'Project directory', ''.join(parts))
 
 
 # ---------------------------------------------------------------- write files

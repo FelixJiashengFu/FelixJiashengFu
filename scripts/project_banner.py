@@ -8,7 +8,11 @@ from xml.etree import ElementTree as ET
 
 
 TEMPLATE = Path(__file__).resolve().parents[1] / 'assets' / 'projects-template.svg'
-THEMES = {'light': ('#244c3e', '#406858'), 'dark': ('#1f382f', '#476353')}
+# Gold ground (highlight, middle, shade), rim, green ink, softer green, gold leaf on the button, grain.
+THEMES = {
+    'light': ('#f0dfb6', '#e3c993', '#d0ae70', '#bd9a5c', '#21392f', '#40594a', '#f0dcae', '#fffaea'),
+    'dark': ('#dabf8b', '#c9a677', '#b59059', '#96764a', '#15231c', '#2a4033', '#e2c692', '#f3e2bb'),
+}
 SVG = '{http://www.w3.org/2000/svg}'
 ET.register_namespace('', SVG[1:-1])
 
@@ -24,7 +28,7 @@ def alt_text(count: int) -> str:
 
 
 def render(count: int, theme: str) -> str:
-    """Return the complete SVG, scaling long counts before they reach the button."""
+    """Return the complete SVG, centring the title and scaling long counts before they reach the button."""
     if theme not in THEMES:
         raise ValueError(f'Unknown theme: {theme}')
     source = TEMPLATE.read_text(encoding='utf-8')
@@ -44,7 +48,7 @@ def render(count: int, theme: str) -> str:
     line = ET.SubElement(heading, SVG + 'g', id='project-count')
     if width > available:
         line.set('transform', f'scale({available / width:.6f})')
-    x = 0.0
+    x = -width / 2
     for key in ids:
         ET.SubElement(line, SVG + 'use', href=f'#{key}', x=f'{x:.3f}')
         x += widths[key]

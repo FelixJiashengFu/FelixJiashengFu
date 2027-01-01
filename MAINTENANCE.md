@@ -5,8 +5,8 @@
 ## 页面组成
 
 - **横幅** `assets/header-*.svg` 保留 Snell Roundhand Bold 签名和三栏公式，点击进入 [E<sub>xc</sub> Atlas](https://felixjiashengfu.github.io/exc-functional-history/?lang=en)。三栏依次展示 Kohn–Sham 的能量分解、PBE 交换增强因子的小梯度展开和氢原子的分数电荷条件。
-- **项目目录** [Explore projects](https://felixjiashengfu.github.io/FelixJiashengFu/) 由 GitHub Pages 发布 main 分支的 `/docs`。首页横幅下方的 `assets/projects-*.svg` 链接到目录，四个分类链接通过 `?topic=` 预选项目。
-- **横幅背景的颗粒**：`scripts/grain.png` 是从颗粒照片里裁出来的一条 1 位 PNG（1500 像素宽，阈值 90），以 base64 内嵌在横幅 SVG 里当蒙版用，深色版染成米白、浅色版染成墨绿，到公式一带渐隐。顶部小字和标语底下垫了一圈底色描边，避免被颗粒压住。要换图，替换这个文件后重新运行 `build-artwork.py`。
+- **项目目录** [Explore projects](https://felixjiashengfu.github.io/FelixJiashengFu/) 由 GitHub Pages 发布 main 分支的 `/docs`。首页横幅下方的 `assets/projects-*.svg` 链接到目录，四个分类链接通过 `?topic=` 预选项目。这条横幅与顶部横幅共用双细线、颗粒、菱形和字体，配色反过来，以金色为底、墨绿为字，亮暗两套颜色在 `scripts/project_banner.py` 的 `THEMES`。目录页沿用同一套配色，颜色变量集中在 `docs/directory.css` 开头。
+- **横幅背景的颗粒**：`scripts/grain.png` 是从颗粒照片里裁出来的一条 1 位 PNG（1500 像素宽，阈值 90），以 base64 内嵌在横幅 SVG 里当蒙版用，深色版染成米白、浅色版染成墨绿，到公式一带渐隐。顶部小字和标语底下垫了一圈底色描边，避免被颗粒压住。项目横幅和目录页也用这张图，目录页读取的是副本 `docs/grain.png`。要换图，替换这两个文件后重新运行 `build-artwork.py`。
 - **发展时间轴** `assets/timeline-*.svg` 按行从左到右读。改动 `MILESTONES` 时同步更新 [各节点的论文及日期](data/milestones.md)。Skala 使用预印本版本日期。
 - **雅各布天梯** `assets/ladder-*.svg` 从下到上按泛函使用的信息分类。示例与公式分别见 `RUNGS` 和 `EQUATIONS`。层级不能直接用来比较不同体系上的精度。
 - **三张章节卡** `assets/pipeline-{ks,pbe,dm21}-*.svg` 分别链接到图谱的 `#ks`、`#pbe`、`#ml-dm21`。每张卡保留原来的标题、作者、横向步骤、公式和底部链接。
@@ -53,9 +53,9 @@
 
 - `scripts/project_source.py` 分页读取账号的公开仓库，核对所有者、可见性与公开仓库总数。固定排除名单同时按仓库 ID 和不区分大小写的名称生效，最近推送的卡片也遵守同一规则。清单缺页、重复或请求失败时保留已发布版本。
 - `scripts/sync_directory.py` 每次根据当前清单重建目录。新增项目按创建时间从新到旧排列，原有项目按 `data/project-overrides.json` 的顺序排列。仓库改名后链接随之更新，转私有、删除或转出后在下次成功同步时移除。已公开过的内容可能仍在历史提交或缓存中。
-- `data/project-overrides.json` 以稳定的仓库 ID 保存人工分类、双语简介和按钮样式。它只为通过公开性筛选的项目提供展示信息。样式字段依次为底色、强调色、圆角和图标序号。网站链接取 GitHub Pages 地址，自定义域名可在 `site` 字段指定。
+- `data/project-overrides.json` 以稳定的仓库 ID 保存人工分类、双语简介和图标。它只为通过公开性筛选的项目提供展示信息。`style` 字段依次为底色、强调色、圆角和图标序号，目录页的按钮统一为金色，目前只读取其中的图标序号。网站链接取 GitHub Pages 地址，自定义域名可在 `site` 字段指定。
 - 新项目默认使用名称、Topics 和中英文简介推断分类。没有可识别线索时归到开发与效率。可在新项目的 GitHub Topics 中加一个标签指定分类。化学与材料用 `directory-chemistry`，开发与效率用 `directory-tools`，数理与学习用 `directory-science`，校园与体验用 `directory-campus`。人工配置优先级最高。
-- `scripts/directory.html` 是页面模板，`docs/index.html` 是生成结果。搜索和语言切换在 `docs/directory.js` 中实现，搜索词仅在浏览器内使用。亮暗横幅、README 替代文字和统计卡都按实际收录数生成。横幅轮廓模板由 `scripts/build-artwork.py` 生成，日常同步无需字体或第三方依赖。
+- `scripts/directory.html` 是页面模板，`docs/index.html` 是生成结果。页首签名的轮廓取自 `assets/header-light.svg`，以 `#signature` 符号内嵌在模板里。搜索和语言切换在 `docs/directory.js` 中实现，搜索词仅在浏览器内使用。亮暗横幅、README 替代文字和统计卡都按实际收录数生成。横幅轮廓模板由 `scripts/build-artwork.py` 生成，日常同步无需字体或第三方依赖。
 - 运行 `python3 -m unittest discover -s tests -v` 可离线检查分类、隐私过滤、分页和渲染。运行 `python3 scripts/sync_directory.py` 可在本地同步。工作流仅提交发生变化的页面和图卡，发现 Pages 内容不同后请求重新构建并核对线上 HTML。
 
 ## 来源

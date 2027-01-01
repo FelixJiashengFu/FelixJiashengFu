@@ -12,12 +12,12 @@ from project_source import OWNER, eligible, public_inventory
 from project_topics import classify, summary
 
 ROOT = Path(__file__).resolve().parents[1]
-# Background, accent, corner radius, symbol in scripts/directory.html.
-STYLES = {
-    'chemistry': [('#1c3a2f', '#e5c082', 7, 1), ('#173c58', '#80fff8', 9, 7), ('#17585c', '#b0f4cf', 9, 10)],
-    'tools': [('#2948c3', '#b9dcff', 10, 2), ('#302a63', '#d8c9ff', 9, 15), ('#16365b', '#a8d6ff', 10, 8)],
-    'science': [('#204dc5', '#d1e5ff', 18, 4), ('#284781', '#e4dbac', 8, 9), ('#153849', '#8debdf', 18, 12)],
-    'campus': [('#132e53', '#9cd5ff', 9, 5), ('#124840', '#9ddacf', 10, 5), ('#302d53', '#ffb586', 8, 24)],
+# Kicker above each name, then the emblems (symbols in scripts/directory.html) new projects draw from.
+KINDS = {
+    'chemistry': ('化学与材料', 'Chemistry & materials', (1, 7, 10)),
+    'tools': ('开发与效率', 'Developer tools', (2, 15, 8)),
+    'science': ('数理与学习', 'Math & science', (4, 9, 12)),
+    'campus': ('校园与体验', 'Campus & play', (5, 24)),
 }
 
 
@@ -40,12 +40,11 @@ def labels(zh, en):
 def card(repo, custom, category, url):
     name = escape(repo['name'])
     fork = repo['fork']
-    palettes = STYLES[category]
-    bg, accent, radius, icon = custom.get('style', palettes[repo['id'] % len(palettes)])
-    if (not all(re.fullmatch(r'#[0-9a-fA-F]{6}', c) for c in (bg, accent))
-            or not isinstance(radius, (int, float)) or not 0 <= radius <= 30
-            or type(icon) is not int or not 1 <= icon <= 28):
-        raise ValueError('Invalid card style')
+    kind_zh, kind_en, icons = KINDS[category]
+    # Curated styles also store the earlier button colours. The page takes only the emblem from them.
+    icon = custom['style'][3] if 'style' in custom else icons[repo['id'] % len(icons)]
+    if type(icon) is not int or not 1 <= icon <= 28:
+        raise ValueError('Invalid card emblem')
     zh, en = summary(repo, category)
     description = labels(custom.get('zh') or zh, custom.get('en') or en)
     badge = '<em>Fork</em>' if fork else ''
@@ -56,13 +55,13 @@ def card(repo, custom, category, url):
         link = (f'\n      <a class="web" href="{escape(url)}" target="_blank" rel="noopener noreferrer">'
                 f'{labels("打开网站", "Website")} <span aria-hidden="true">↗</span>{suffix}</a>')
     return f'''  <article data-cat="{category}" data-fork="{int(fork)}" id="repo-{repo['id']}">
+    <div class="kind"><svg width="22" height="22" aria-hidden="true"><use href="#mark{icon}"/></svg>{labels(kind_zh, kind_en)}</div>
     <h2>{name}{badge}</h2>
     <p>{description}</p>
     <div class="actions">
-      <a class="cta" href="https://github.com/{OWNER}/{name}#start-of-content" target="_blank" rel="noopener noreferrer" style="--base:{bg};--highlight:{accent};--radius:{radius}px">
-        <svg width="20" height="20" aria-hidden="true"><use href="#star"/></svg>
+      <a class="cta" href="https://github.com/{OWNER}/{name}#start-of-content" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" aria-hidden="true"><use href="#star"/></svg>
         {star}{suffix}
-        <svg class="detail" width="20" height="20" aria-hidden="true"><use href="#mark{icon}"/></svg>
       </a>{link}
     </div>
   </article>'''

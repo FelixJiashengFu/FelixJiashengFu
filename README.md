@@ -5,6 +5,8 @@
   <img alt="Jiasheng Fu. How much can we learn about interacting electrons from their density alone? A history of exchange and correlation in density functional theory, 1927–2026." src="./assets/header-light.svg" width="100%">
 </picture></a></p>
 
+<p align="center"><a href="https://github.com/FelixJiashengFu/FelixJiashengFu#start-of-content" title="Open the repository and select Star at the top right"><img src=".github/star.svg" width="234" height="36" alt="Star this profile repo · FelixJiashengFu"></a></p>
+
 ## The history of the exchange–correlation functional
 
 <sub>Explore the <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en">E<sub>xc</sub> Atlas</a> (1927–2026) in six languages. Open the timeline for the papers or choose one of the three chapters below. · <a href="https://github.com/FelixJiashengFu/exc-functional-history">GitHub ↗</a></sub>

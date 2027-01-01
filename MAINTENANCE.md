@@ -49,9 +49,14 @@
 
 ## 维护项目目录
 
-- `docs/index.html` 中每个 `article` 对应一个公开项目。保留中英文简介、GitHub 仓库链接和分类，按需填写网站地址。Fork 应指向本账号下的副本并保留 Fork 标识。
-- 分类、语言切换和本地搜索在 `docs/directory.js` 中实现。搜索词只在浏览器内使用。只发布清单中的项目，定时刷新不会自动加入新仓库。
-- 更改项目数量后，更新目录里的静态数字并运行 `scripts/build-artwork.py`。脚本按 `docs/index.html` 的项目数绘制入口并更新图片替代文字。发布前检查两种语言、分类直达链接和移动端布局。
+[Sync project directory](https://github.com/FelixJiashengFu/FelixJiashengFu/actions/workflows/sync-directory.yml) 每两小时在 UTC 偶数小时的第 47 分钟运行。GitHub 可能延迟调度。在 Actions 里选择 Run workflow 可立即同步。此工作流和主页图卡刷新共用并发组，避免同时写入 README。
+
+- `scripts/project_source.py` 分页读取账号的公开仓库，核对所有者、可见性与公开仓库总数。固定排除名单同时按仓库 ID 和不区分大小写的名称生效，最近推送的卡片也遵守同一规则。清单缺页、重复或请求失败时保留已发布版本。
+- `scripts/sync_directory.py` 每次根据当前清单重建目录。新增项目按创建时间从新到旧排列，原有项目按 `data/project-overrides.json` 的顺序排列。仓库改名后链接随之更新，转私有、删除或转出后在下次成功同步时移除。已公开过的内容可能仍在历史提交或缓存中。
+- `data/project-overrides.json` 以稳定的仓库 ID 保存人工分类、双语简介和按钮样式。它只为通过公开性筛选的项目提供展示信息。样式字段依次为底色、强调色、圆角和图标序号。网站链接取 GitHub Pages 地址，自定义域名可在 `site` 字段指定。
+- 新项目默认使用名称、Topics 和中英文简介推断分类。没有可识别线索时归到开发与效率。可在新项目的 GitHub Topics 中加一个标签指定分类。化学与材料用 `directory-chemistry`，开发与效率用 `directory-tools`，数理与学习用 `directory-science`，校园与体验用 `directory-campus`。人工配置优先级最高。
+- `scripts/directory.html` 是页面模板，`docs/index.html` 是生成结果。搜索和语言切换在 `docs/directory.js` 中实现，搜索词仅在浏览器内使用。亮暗横幅、README 替代文字和统计卡都按实际收录数生成。横幅轮廓模板由 `scripts/build-artwork.py` 生成，日常同步无需字体或第三方依赖。
+- 运行 `python3 -m unittest discover -s tests -v` 可离线检查分类、隐私过滤、分页和渲染。运行 `python3 scripts/sync_directory.py` 可在本地同步。工作流仅提交发生变化的页面和图卡，发现 Pages 内容不同后请求重新构建并核对线上 HTML。
 
 ## 来源
 

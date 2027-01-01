@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258" role="img" aria-labelledby="title desc">
 <title id="title">Jiasheng Fu: GitHub ledger</title>
-<desc id="desc">3503 contributions in the past year, 78 public repositories, joined 2024. Monthly contributions from 2025-12 to 2026-12. Refreshed 31 Dec 2026.</desc>
+<desc id="desc">3503 contributions in the past year, 75 projects in the directory, joined 2024. Monthly contributions from 2025-12 to 2026-12. Refreshed 31 Dec 2026.</desc>
 <rect x=".5" y=".5" width="1199" height="257" rx="10" fill="#f8f5ec" stroke="#dedbcf"/>
 <text x="36" y="34" fill="#6e7568" font-family="Arial, sans-serif" font-size="12" letter-spacing="2">A YEAR OF COMMITS</text>
 <text x="36" y="94" fill="#386653" font-family="Georgia, serif" font-size="47" >3,503</text>
 <text x="36" y="120" fill="#6e7568" font-family="Arial, sans-serif" font-size="14" >contributions · past year</text>
-<text x="325" y="94" fill="#386653" font-family="Georgia, serif" font-size="47" >78</text>
-<text x="325" y="120" fill="#6e7568" font-family="Arial, sans-serif" font-size="14" >public repositories</text>
+<text x="325" y="94" fill="#386653" font-family="Georgia, serif" font-size="47" id="directory-count">75</text>
+<text x="325" y="120" fill="#6e7568" font-family="Arial, sans-serif" font-size="14" >projects in the directory</text>
 <text x="36" y="170" fill="#273d35" font-family="Arial, sans-serif" font-size="15" >Member since 2024</text>
 <text x="36" y="206" fill="#6e7568" font-family="Georgia, serif" font-size="16" font-style="italic">Notes kept while learning.</text>
 <path d="M557 37V220" stroke="#dedbcf"/>

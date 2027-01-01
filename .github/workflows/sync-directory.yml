@@ -1,0 +1,80 @@
+name: Sync project directory
+
+on:
+  schedule:
+    - cron: '47 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-directory.yml'
+      - 'scripts/sync_directory.py'
+      - 'scripts/project_*.py'
+      - 'scripts/directory.html'
+      - 'data/project-overrides.json'
+      - 'assets/projects-template.svg'
+      - 'tests/test_project*.py'
+      - 'tests/test_sync_directory.py'
+
+# Both workflows modify the profile README. Check out the latest main after acquiring the lock.
+concurrency:
+  group: profile-artwork
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    if: github.repository == 'FelixJiashengFu/FelixJiashengFu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Test filtering, classification and count rendering
+        run: python3 -m unittest discover -s tests -v
+      - name: Generate the directory and both profile themes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_directory.py
+      - name: Commit only changed public outputs
+        run: |
+          git add docs/index.html README.md assets/projects-{light,dark}.svg assets/ledger-{light,dark}.svg
+          if git diff --cached --quiet; then
+            echo "Directory and counts are current."
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync public projects and profile counts"
+          git push origin HEAD:main
+      - name: Publish and verify the directory
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # A GITHUB_TOKEN push alone does not publish branch-based Pages. Also retry
+          # on the next sync if a previous run pushed the index but deployment failed.
+          current() {
+            curl --fail --silent --show-error --max-time 20 \
+              "https://felixjiashengfu.github.io/FelixJiashengFu/index.html?check=$GITHUB_RUN_ID-$1" \
+              -o "$RUNNER_TEMP/published.html" && cmp -s docs/index.html "$RUNNER_TEMP/published.html"
+          }
+          if current 0; then
+            echo "The live page matches the generated directory."
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in {1..24}; do
+            sleep 15
+            if current "$attempt"; then
+              echo "Published directory verified."
+              exit 0
+            fi
+          done
+          echo "::error::The live directory does not match the generated index."
+          exit 1

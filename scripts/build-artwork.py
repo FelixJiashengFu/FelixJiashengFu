@@ -22,6 +22,8 @@ import xml.etree.ElementTree as ET
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
+import project_banner
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets'
 MATH_DIR = Path(__file__).resolve().parent / 'math'
@@ -763,14 +765,12 @@ def dissociation(c):
 
 DIRECTORY = f'https://{USER.lower()}.github.io/{USER}/'
 PROJECT_COUNT = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8').count('<article ')
-PROJECTS_TITLE = f'Explore {PROJECT_COUNT} projects'
-PROJECTS_ALT = f'{PROJECTS_TITLE}. Search the directory by topic and star a project you like on GitHub.'
+PROJECTS_ALT = project_banner.alt_text(PROJECT_COUNT)
 
 
-def projects_banner(c):
-    """A single clickable illustration. Keep topic links outside the SVG for GitHub."""
-    dark = c is PALETTES['dark']
-    bg, edge = ('#1f382f', '#476353') if dark else ('#244c3e', '#406858')
+def projects_template():
+    """Store the word and digit outlines once so scheduled updates need no fonts."""
+    bg, edge = project_banner.THEMES['light']
     cream, gold, mint = '#fff9e9', '#f2c379', '#ccdfce'
     parts = [
         f'<rect width="1200" height="184" rx="12" fill="{bg}"/>',
@@ -785,26 +785,34 @@ def projects_banner(c):
         y = 26 * math.sin(math.radians(phase))
         parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{gold}" '
                      f'stroke="{bg}" stroke-width="2" transform="rotate({angle})"/>')
+    words = [('explore', 'Explore '), ('project', ' project'), ('plural', 's')]
+    words.extend((f'digit-{d}', str(d)) for d in range(10))
+    pieces = ''.join(
+        f'<g id="{key}" data-width="{measure(word, 56):.4f}">{text(word, 0, 0, 56, cream)}</g>'
+        for key, word in words
+    )
     parts.extend([
         f'<path d="M0 -26 7.8 -8.9 26 -7.3 12 5 16 23 0 13.5 -16 23 -12 5 -26 -7.3 -7.8 -8.9Z" '
         f'fill="{gold}" stroke="{bg}" stroke-width="4" stroke-linejoin="round"/>',
         '</g>',
         f'<path d="M233 36V148" stroke="{edge}" stroke-width="2"/>',
-        text(PROJECTS_TITLE, 277, 89, 56, cream),
+        f'<defs>{pieces}</defs>',
+        '<g id="project-heading" transform="translate(277 89)" data-max-width="568"/>',
         text('Find a project you like and give it a star.', 278, 134, 28, mint, font='italic'),
         f'<rect x="880" y="52" width="266" height="80" rx="40" fill="{cream}"/>',
         text('Browse all', 918, 103, 31, bg, font='sans'),
         f'<path d="M1075 104l24 -24m-22 0h22v22" fill="none" stroke="{bg}" '
         'stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
     ])
-    return 1200, 184, ''.join(parts)
+    return svg(1200, 184, 'Project directory', ''.join(parts))
 
 
 # ---------------------------------------------------------------- write files
 
+project_banner.TEMPLATE.write_text(projects_template(), encoding='utf-8')
 for theme, c in PALETTES.items():
+    (ASSETS / f'projects-{theme}.svg').write_text(project_banner.render(PROJECT_COUNT, theme), encoding='utf-8')
     for slug, draw, title, alt in [
-        ('projects', projects_banner, PROJECTS_TITLE, PROJECTS_ALT),
         ('timeline', timeline, 'A history of density functional theory', TIMELINE_ALT),
         ('ladder', ladder, 'Jacob’s ladder', LADDER_ALT),
         ('h2', dissociation, 'The dissociation of H₂', H2_ALT),
@@ -898,7 +906,7 @@ I’d like to follow both the [energy and the electron density]({ATLAS}#ml-diff)
 
 ## Ledger
 
-{picture('ledger', 'Contributions over the past year, public repositories, and monthly activity. Refreshed every two hours.')}
+{picture('ledger', 'Contributions over the past year, projects in the directory, and monthly activity. Refreshed every two hours.')}
 
 ## Recently pushed
 

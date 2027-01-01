@@ -42,18 +42,19 @@ def render(profile, calendar, asof):
     if total != sum(d['contributionCount'] for d in days):
         raise ValueError('Contribution total does not match daily counts')
     peak = max(monthly.values(), default=1) or 1
+    count = (ROOT / 'docs/index.html').read_text(encoding='utf-8').count('<article ')
     for theme, c in THEMES.items():
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258" role="img" aria-labelledby="title desc">',
              f'<title id="title">Jiasheng Fu: GitHub ledger</title>',
-             f'<desc id="desc">{total} contributions in the past year, {profile["public_repos"]} public repositories, joined {profile["created_at"][:4]}. Monthly contributions from {next(iter(monthly))} to {next(reversed(monthly))}. Refreshed {asof}.</desc>',
+             f'<desc id="desc">{total} contributions in the past year, {count} projects in the directory, joined {profile["created_at"][:4]}. Monthly contributions from {next(iter(monthly))} to {next(reversed(monthly))}. Refreshed {asof}.</desc>',
              f'<rect x=".5" y=".5" width="1199" height="257" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>']
         def text(x, y, s, size=16, color=None, font='Arial, sans-serif', extra=''):
             p.append(f'<text x="{x}" y="{y}" fill="{color or c["ink"]}" font-family="{font}" font-size="{size}" {extra}>{html.escape(str(s))}</text>')
         text(36, 34, 'A YEAR OF COMMITS', 12, c['muted'], extra='letter-spacing="2"')
         text(36, 94, f'{total:,}', 47, c['green'], 'Georgia, serif')
         text(36, 120, 'contributions · past year', 14, c['muted'])
-        text(325, 94, profile['public_repos'], 47, c['green'], 'Georgia, serif')
-        text(325, 120, 'public repositories', 14, c['muted'])
+        text(325, 94, count, 47, c['green'], 'Georgia, serif', 'id="directory-count"')
+        text(325, 120, 'projects in the directory', 14, c['muted'])
         text(36, 170, 'Member since ' + profile['created_at'][:4], 15)
         text(36, 206, 'Notes kept while learning.', 16, c['muted'], 'Georgia, serif', 'font-style="italic"')
         p.append(f'<path d="M557 37V220" stroke="{c["line"]}"/>')

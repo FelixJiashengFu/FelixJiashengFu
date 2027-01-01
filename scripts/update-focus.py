@@ -4,7 +4,7 @@
 Picks the four public, non-fork, non-archived repositories most recently pushed
 to, draws one card per repository in both themes, and rewrites the block between
 the focus markers in README.md. Skipped: the profile repository itself, the
-project featured in the profile chapters, and repositories whose
+project featured in the profile chapters, directory exclusions, and repositories whose
 description has no English part (the profile is set in English only).
 Uses only Python's standard library; only public repository data is read.
 """
@@ -17,6 +17,8 @@ from pathlib import Path
 import re
 import urllib.request
 from zoneinfo import ZoneInfo
+
+from project_source import eligible
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNT = 4
@@ -55,7 +57,7 @@ def english(description):
 
 
 def pick(repos, username):
-    keep = [r for r in repos if not r['fork'] and not r['archived'] and not r.get('private')
+    keep = [r for r in repos if eligible(r) and not r['fork'] and not r['archived']
             and r['name'].lower() != username.lower() and r['name'].lower() not in FEATURED
             and r.get('size', 0) > 0 and english(r.get('description'))]
     keep.sort(key=lambda r: r['pushed_at'], reverse=True)

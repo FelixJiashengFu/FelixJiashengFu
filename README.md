@@ -101,7 +101,7 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/ledger-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/ledger-light.svg">
-  <img alt="Contributions over the past year, public repositories, and monthly activity. Refreshed every two hours." src="./assets/ledger-light.svg" width="100%">
+  <img alt="Contributions over the past year, projects in the directory, and monthly activity. Refreshed every two hours." src="./assets/ledger-light.svg" width="100%">
 </picture>
 
 ## Recently pushed

@@ -8,7 +8,7 @@
 <p align="center"><a href="https://felixjiashengfu.github.io/FelixJiashengFu/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg">
-  <img alt="Explore 75 projects. Search the directory by topic and star a project you like on GitHub." src="./assets/projects-light.svg" width="100%">
+  <img alt="Explore 78 projects. Search the directory by topic and star a project you like on GitHub." src="./assets/projects-light.svg" width="100%">
 </picture></a></p>
 
 <p align="center">

@@ -109,27 +109,27 @@ I’d like to follow both the [energy and the electron density](https://felixjia
 <table>
 <!-- focus:start -->
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/light-qwen-cloud"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/ec-workbench"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-1-light.svg">
-  <img alt="light-qwen-cloud: Interactive coding with local session history" src="./assets/focus-1-light.svg" width="100%">
+  <img alt="ec-workbench: Desktop GUI workbench for SyntheticGestalt ZAO (4D conformer molecular foundation model) supporting Windows native, macOS (MPS/CPU), and WSL2 nvMolKit GPU engines" src="./assets/focus-1-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/freefall-windows"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/open-histpol-index"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-2-light.svg">
-  <img alt="freefall-windows: Freefall for Windows — Voice + screen AI agent for Windows 10/11 with native Rust client, Guide screen overlay, Private mode, and desktop companion app (adapted from walidboulanouar/freefall)" src="./assets/focus-2-light.svg" width="100%">
+  <img alt="open-histpol-index: A weekly-updated, multi-platform atlas of open-source history &amp; political science tools and open datasets (bilingual ZH/EN)" src="./assets/focus-2-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/muse-harness"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/particle-rust-dance"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-3-light.svg">
-  <img alt="muse-harness: Muse Harness" src="./assets/focus-3-light.svg" width="100%">
+  <img alt="particle-rust-dance: Particle/Dance · GPU force-field &amp; molecular dynamics simulator in Rust (wgpu + egui) | Rust GPU" src="./assets/focus-3-light.svg" width="100%">
 </picture></a></td>
-<td width="50%"><a href="https://github.com/FelixJiashengFu/chem-research-molastria"><picture>
+<td width="50%"><a href="https://github.com/FelixJiashengFu/grad-scholar-atlas"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/focus-4-light.svg">
-  <img alt="chem-research-molastria: MolAstria · A computational chemistry atlas: 2,600+ resources refreshed weekly, a 25-chapter handbook, 46 journals, 27 science models, a Model API with 15 ML potentials, quantum chemistry in the browser and an AI lab." src="./assets/focus-4-light.svg" width="100%">
+  <img alt="grad-scholar-atlas: Local-First Tauri v2 + Rust SQLite Graduate Application Planning, Competitiveness Analytics &amp; Global Research Group Matcher for Desktop &amp; iPadOS" src="./assets/focus-4-light.svg" width="100%">
 </picture></a></td>
 </tr>
 <!-- focus:end -->
